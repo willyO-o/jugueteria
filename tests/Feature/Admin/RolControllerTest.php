@@ -59,8 +59,8 @@ class RolControllerTest extends TestCase
             ->where('rol.nombre', CatalogoPermisos::ROL_ADMINISTRADOR)
             ->where('sugeridos', CatalogoPermisos::roles()[CatalogoPermisos::ROL_ADMINISTRADOR])
             ->where('matriz.0.area', 'General')
-            ->where('matriz.1.modulos.0.clave', 'usuarios')
-            ->where('matriz.1.modulos.0.permisos.1.nombre', 'usuarios.gestionar'));
+            ->where('matriz.4.modulos.1.clave', 'usuarios')
+            ->where('matriz.4.modulos.1.permisos.1.nombre', 'usuarios.gestionar'));
 
         $this->get(route('admin.roles.create'))->assertInertia(fn (Assert $page) => $page->where('rol', null)->where('sugeridos', null));
     }

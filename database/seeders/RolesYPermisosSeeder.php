@@ -15,7 +15,7 @@ use Spatie\Permission\PermissionRegistrar;
  * correr cuantas veces haga falta, también en producción, cada vez que se agregue un módulo.
  *
  * 1. Crea los permisos del catálogo que falten.
- * 2. Crea los roles base que falten (Super administrador y Administrador) con su descripción y sus permisos sugeridos.
+ * 2. Crea los roles base que falten (ver `CatalogoPermisos::roles()`) con su descripción y sus permisos sugeridos.
  * 3. A los roles base que YA existían sólo les SUMA los permisos que acaban de nacer en esta corrida (un módulo
  *    nuevo llega a quien le corresponde) — nunca vuelve a poner un permiso que alguien quitó a propósito en
  *    Roles y permisos, ni toca los roles creados a mano. Para volver a los sugeridos está «Restablecer

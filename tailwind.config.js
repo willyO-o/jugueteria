@@ -16,6 +16,9 @@ function withOpacity(variable) {
 
 /** @type {import('tailwindcss').Config} */
 export default {
+    // En pantallas táctiles el `:hover` se queda pegado tras el toque: sólo se aplica donde hay puntero.
+    future: { hoverOnlyWhenSupported: true },
+
     content: [
         './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
         './storage/framework/views/*.php',
@@ -32,7 +35,9 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Inter', 'Arial', 'Helvetica', ...defaultTheme.fontFamily.sans],
+                sans: ['Nunito', 'Arial', 'Helvetica', ...defaultTheme.fontFamily.sans],
+                // Títulos y precios de la tienda pública.
+                display: ['Fredoka', 'Nunito', 'Arial', ...defaultTheme.fontFamily.sans],
                 // Panel administrativo — utilitaria, separada de la del storefront.
                 admin: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
             },
@@ -42,6 +47,9 @@ export default {
 
                 secondary: withOpacity('--color-secondary'),
                 'secondary-foreground': withOpacity('--color-secondary-foreground'),
+
+                accent: withOpacity('--color-accent'),
+                'accent-foreground': withOpacity('--color-accent-foreground'),
 
                 success: withOpacity('--color-success'),
                 'success-foreground': withOpacity('--color-success-foreground'),
@@ -96,7 +104,7 @@ export default {
                 // Controles del storefront (botones, campos, chips).
                 control: 'var(--radius-control)',
                 pill: 'var(--radius-pill)',
-                // Panel administrativo — esquinas más suaves que el storefront (que es recto).
+                // Panel administrativo — esquinas independientes de las de la tienda.
                 'admin-sm': '6px',
                 admin: '8px',
                 'admin-lg': '12px',

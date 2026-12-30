@@ -3,7 +3,10 @@
 namespace App\Http\Middleware;
 
 use App\Domain\Acceso\Support\CatalogoPermisos;
+use App\Domain\Catalogo\Services\ArbolCategorias;
 use App\Domain\Tienda\Models\Empresa;
+use App\Domain\Tienda\Services\Carrito;
+use App\Support\Celular;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -43,7 +46,7 @@ class HandleInertiaRequests extends Middleware
                 'can' => $esAdmin ? $this->permisosDelAdministrador($request) : null,
             ],
             'seo' => [
-                'siteName' => config('app.name'),
+                'siteName' => fn () => $this->marca()['nombre'],
                 'baseUrl' => rtrim(config('app.url'), '/'),
                 'canonical' => $request->url(),
                 'locale' => str_replace('_', '-', app()->getLocale()),
@@ -57,6 +60,9 @@ class HandleInertiaRequests extends Middleware
                 // para seleccionarlo (ver `.ai/rules/forms.md`).
                 'creada' => fn () => $request->session()->get('creada'),
             ],
+            // Cabecera y pie de la tienda pública.
+            'tienda' => $esAdmin ? null : fn () => $this->tienda(),
+            'carrito' => $esAdmin ? null : fn () => ['unidades' => app(Carrito::class)->unidades()],
             // Contexto del layout del panel; sólo se resuelve en rutas /admin.
             'admin' => $esAdmin ? $this->contextoAdmin($request) : null,
         ];
@@ -135,6 +141,28 @@ class HandleInertiaRequests extends Middleware
             'logoUrl' => $empresa->logo_url,
             'logoOscuroUrl' => $empresa->logo_oscuro_url,
             'faviconUrl' => $empresa->favicon_url,
+        ];
+    }
+
+    /**
+     * Categorías activas y datos de contacto.
+     *
+     * @return array<string, mixed>
+     */
+    private function tienda(): array
+    {
+        $empresa = Empresa::actual();
+
+        return [
+            'categorias' => app(ArbolCategorias::class)->publico(),
+            'eslogan' => $empresa->eslogan,
+            'whatsappUrl' => Celular::enlaceWhatsapp($empresa->whatsapp, '¡Hola! Tengo una consulta.'),
+            'telefono' => $empresa->telefono,
+            'correo' => $empresa->correo_contacto,
+            'direccion' => $empresa->direccion,
+            'horario' => $empresa->horario_atencion,
+            'mensajeEntrega' => $empresa->mensaje_entrega,
+            'redes' => (object) ($empresa->redes_sociales ?? []),
         ];
     }
 }

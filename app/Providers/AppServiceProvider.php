@@ -4,8 +4,11 @@ namespace App\Providers;
 
 use App\Domain\Acceso\Models\Administrador;
 use App\Domain\Acceso\Support\CatalogoPermisos;
+use App\Domain\Catalogo\Services\ArbolCategorias;
 use App\Domain\Tienda\Models\Empresa;
+use App\Domain\Tienda\Services\Carrito;
 use App\Support\LimitesDeSolicitudes;
+use App\Support\MetaPublica;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\LazyLoadingViolationException;
 use Illuminate\Support\Facades\Gate;
@@ -22,7 +25,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Uno por petición: ambos guardan en memoria lo que ya leyeron.
+        $this->app->scoped(ArbolCategorias::class);
+        $this->app->scoped(Carrito::class);
     }
 
     /**
@@ -61,7 +66,8 @@ class AppServiceProvider extends ServiceProvider
 
             $view->with([
                 'nombreMarca' => $empresa->nombre_comercial ?: config('app.name'),
-                'metaDescripcion' => $empresa->meta_descripcion,
+                // Sin `seoMeta` (panel y cuentas) no se indexa.
+                'seoMeta' => $view->getData()['page']['props']['seoMeta'] ?? MetaPublica::para($empresa->nombre_comercial ?: config('app.name'), noindex: true),
                 'faviconUrl' => $empresa->favicon_url ?? '/favicon.ico',
                 'verificacionGoogle' => request()->is('admin', 'admin/*') ? null : $empresa->verificacion_google,
             ]);

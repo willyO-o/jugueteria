@@ -11,7 +11,7 @@ const logoUrl = computed(() => page.props.marca?.logoUrl ?? null);
 
 <template>
     <Link :href="route('storefront.home')" :aria-label="`${nombre} — inicio`" class="inline-flex items-center">
-        <img v-if="logoUrl" :src="logoUrl" :alt="nombre" class="h-8 w-auto max-w-[180px] object-contain" />
-        <span v-else class="text-xl font-bold text-primary">{{ nombre }}</span>
+        <img v-if="logoUrl" :src="logoUrl" :alt="nombre" class="h-10 w-auto max-w-[180px] object-contain" />
+        <span v-else class="text-2xl font-semibold font-display text-primary">{{ nombre }}</span>
     </Link>
 </template>

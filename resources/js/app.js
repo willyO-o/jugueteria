@@ -6,8 +6,11 @@ import { createApp, h } from 'vue';
 import { ZiggyVue } from '../../vendor/tightenco/ziggy';
 import StorefrontLayout from './Layouts/StorefrontLayout.vue';
 import AdminLayout from './Layouts/AdminLayout.vue';
+import can from './Directives/can.js';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Mariplace';
+// El nombre de la tienda se cambia desde el panel: manda el que trae la página, no el de la compilación.
+const paginaInicial = JSON.parse(document.getElementById('app')?.dataset.page ?? '{}');
+const appName = paginaInicial.props?.marca?.nombre || import.meta.env.VITE_APP_NAME || 'Mariplace';
 
 createInertiaApp({
     // `SeoHead` ya incluye la marca en el título: no se repite.
@@ -41,9 +44,10 @@ createInertiaApp({
         return createApp({ render: () => h(App, props) })
             .use(plugin)
             .use(ZiggyVue)
+            .directive('can', can)
             .mount(el);
     },
     progress: {
-        color: '#4B5563',
+        color: '#D6337C',
     },
 });

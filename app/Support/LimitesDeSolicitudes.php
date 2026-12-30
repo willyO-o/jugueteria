@@ -30,6 +30,20 @@ class LimitesDeSolicitudes
                 Limit::perHour(60)->by('hora:'.$request->ip())->response($volver),
             ];
         });
+
+        RateLimiter::for('carrito', fn (Request $request) => Limit::perMinute(120)->by('carrito:'.$request->ip())
+            ->response(fn (Request $request, array $cabeceras) => back()->with('error', self::mensajeDeEspera(self::segundos($cabeceras)))));
+
+        // Fuerte por celular: evita llenar el panel de pedidos falsos a nombre del mismo número.
+        RateLimiter::for('pedido', function (Request $request): array {
+            $volver = fn (Request $request, array $cabeceras) => back()->withInput()->with('error', self::mensajeDeEspera(self::segundos($cabeceras)));
+
+            return [
+                Limit::perMinute(10)->by('minuto:'.$request->ip())->response($volver),
+                Limit::perHour(60)->by('hora:'.$request->ip())->response($volver),
+                Limit::perHour(8)->by('celular:'.Celular::normalizar((string) $request->input('telefono')))->response($volver),
+            ];
+        });
     }
 
     /** Aviso de espera de todos los límites públicos. */

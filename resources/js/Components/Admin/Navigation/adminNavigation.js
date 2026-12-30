@@ -40,8 +40,46 @@ export const adminNavGroups = [
         ],
     },
     {
+        label: 'Ventas',
+        items: [
+            { label: 'Pedidos', icon: 'bag', routeName: 'admin.pedidos.index', permission: 'pedidos.ver' },
+            { label: 'Ventas', icon: 'receipt', routeName: 'admin.ventas.index', permission: 'ventas.ver' },
+            { label: 'Clientes', icon: 'users', routeName: 'admin.clientes.index', permission: 'clientes.ver' },
+        ],
+    },
+    {
+        label: 'Catálogo',
+        items: [
+            { label: 'Productos', icon: 'package', routeName: 'admin.productos.index', permission: 'productos.ver' },
+            { label: 'Categorías', icon: 'layers', routeName: 'admin.categorias.index', permission: 'categorias.ver' },
+            { label: 'Marcas', icon: 'award', routeName: 'admin.marcas.index', permission: 'marcas.ver' },
+        ],
+    },
+    {
+        label: 'Almacén',
+        items: [
+            {
+                label: 'Inventario',
+                icon: 'boxes',
+                tabs: [
+                    { label: 'Existencias', routeName: 'admin.inventario.index', permission: 'inventario.ver' },
+                    { label: 'Movimientos', routeName: 'admin.inventario.movimientos', permission: 'inventario.ver' },
+                ],
+            },
+            {
+                label: 'Compras',
+                icon: 'truck',
+                tabs: [
+                    { label: 'Compras', routeName: 'admin.compras.index', permission: 'compras.ver' },
+                    { label: 'Proveedores', routeName: 'admin.proveedores.index', permission: 'proveedores.ver' },
+                ],
+            },
+        ],
+    },
+    {
         label: 'Sistema',
         items: [
+            { label: 'Configuración', icon: 'settings', routeName: 'admin.configuracion.edit', permission: 'configuracion.gestionar' },
             {
                 label: 'Accesos',
                 icon: 'shield',

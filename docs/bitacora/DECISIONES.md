@@ -21,3 +21,25 @@ planillas, inventario, compras, checkout, variantes…).
 ## D-005 — La cuenta inicial del panel no se siembra en producción (2026-12-30)
 **Decisión:** con `APP_ENV=production`, `AdministradorInicialSeeder` sólo crea roles y permisos.
 **Motivo:** su contraseña está escrita en el código. En producción se usa `php artisan administrador:crear`.
+
+## D-006 — Una sola tienda, con módulos propios y simples (2026-12-30)
+**Decisión:** catálogo, inventario, compras y pedidos se escribieron de cero en lugar de portar los de tienda-ropa.
+**Motivo:** aquellos cargan variantes, sucursales y facturación que aquí no se pidieron. Matiza D-001.
+**Coste:** varias sucursales o facturación SIAT serían trabajo nuevo.
+
+## D-007 — Un producto = un código y un stock (2026-12-30)
+**Decisión:** sin variantes. Un juguete en dos colores son dos productos.
+**Coste:** si hicieran falta tallas o colores habría que añadir una tabla de variantes.
+
+## D-008 — El pedido web no aparta stock (2026-12-30)
+**Decisión:** entra como PENDIENTE; el stock sale cuando el personal lo confirma.
+**Motivo:** se paga por WhatsApp y muchos pedidos no se concretan. **Coste:** dos clientes pueden pedir la última
+unidad; al confirmar el segundo, el sistema lo impide.
+
+## D-009 — Paleta y motivo provisionales (2026-12-30)
+**Decisión:** azul, rosa y amarillo sobre blanco, con ladrillos de construcción genéricos como motivo.
+**Coste:** ninguno al cambiar: los colores están en `theme-variables.css`; nombre y logo, en Configuración.
+
+## D-010 — Comprar no exige cuenta (2026-12-30)
+**Decisión:** la cabecera no enlaza al registro ni al acceso de Breeze; esas rutas siguen activas. El carrito va en una
+cookie cifrada y el pedido se consulta por un enlace privado.

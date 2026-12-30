@@ -52,3 +52,25 @@ export function faqSchema(items) {
         })),
     };
 }
+
+/**
+ * Producto con su oferta. Precio y disponibilidad vienen siempre del servidor.
+ */
+export function productSchema(producto, baseUrl = '') {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: producto.nombre,
+        sku: producto.codigo,
+        description: producto.descripcion || undefined,
+        image: producto.imagenes.length ? producto.imagenes.map((url) => (/^https?:/.test(url) ? url : `${baseUrl}${url}`)) : undefined,
+        brand: producto.marca ? { '@type': 'Brand', name: producto.marca } : undefined,
+        offers: {
+            '@type': 'Offer',
+            url: `${baseUrl}/producto/${producto.slug}`,
+            priceCurrency: 'BOB',
+            price: producto.precioNumero,
+            availability: producto.agotado ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+        },
+    };
+}

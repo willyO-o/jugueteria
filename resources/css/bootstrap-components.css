@@ -15,18 +15,21 @@
 
   .btn {
     @apply inline-flex items-center justify-center gap-2
-           px-6 py-3 text-[11px] font-medium uppercase tracking-[0.08em]
+           px-6 py-3 text-[15px] font-bold leading-5
            border border-transparent rounded-control
            transition-colors duration-200 ease-out
            disabled:opacity-50 disabled:pointer-events-none
            focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark;
+    touch-action: manipulation;
   }
+  .btn:active { transform: translateY(1px); }
 
-  .btn-sm { @apply px-4 py-2 text-[10px]; }
-  .btn-lg { @apply px-8 py-4 text-xs; }
+  .btn-sm { @apply px-4 py-2 text-sm; }
+  .btn-lg { @apply px-8 py-4 text-base; }
 
   .btn-primary   { @apply bg-primary text-primary-foreground hover:bg-dark; }
   .btn-secondary { @apply bg-secondary text-secondary-foreground hover:opacity-90; }
+  .btn-accent    { @apply bg-accent text-accent-foreground hover:bg-accent/80; }
   .btn-success   { @apply bg-success text-success-foreground hover:opacity-90; }
   .btn-danger    { @apply bg-danger text-danger-foreground hover:opacity-90; }
   .btn-warning   { @apply bg-warning text-warning-foreground hover:opacity-90; }
@@ -44,11 +47,12 @@
 
   .badge {
     @apply inline-flex items-center justify-center
-           px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide rounded-sm;
+           px-2 py-0.5 text-xs font-bold rounded-sm;
   }
 
   .badge-primary   { @apply bg-primary text-primary-foreground; }
   .badge-secondary { @apply bg-secondary text-secondary-foreground; }
+  .badge-accent    { @apply bg-accent text-accent-foreground; }
   .badge-success   { @apply bg-success text-success-foreground; }
   .badge-danger    { @apply bg-danger text-danger-foreground; }
   .badge-sale      { @apply bg-danger text-danger-foreground; } /* alias e-commerce de badge-danger */
@@ -77,10 +81,10 @@
      NO usar para ProductCard. */
 
   .card {
-    @apply bg-white border border-border;
+    @apply bg-white border border-border rounded;
   }
   .card-header {
-    @apply px-4 py-3 border-b border-border text-xs font-semibold uppercase tracking-wide;
+    @apply px-4 py-3 border-b border-border text-base font-bold;
   }
   .card-body {
     @apply p-4;

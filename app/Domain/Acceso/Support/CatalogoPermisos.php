@@ -24,12 +24,23 @@ final class CatalogoPermisos
 
     public const ROL_ADMINISTRADOR = 'Administrador';
 
+    public const ROL_VENDEDOR = 'Vendedor';
+
+    public const ROL_ALMACEN = 'Encargado de almacén';
+
+    public const ROL_CATALOGO = 'Editor de catálogo';
+
     /**
      * Módulos con `ver` + `gestionar`.
      *
      * @var list<string>
      */
-    public const MODULOS = ['usuarios', 'roles'];
+    public const MODULOS = [
+        'pedidos', 'ventas', 'clientes',
+        'productos', 'categorias', 'marcas',
+        'inventario', 'compras', 'proveedores',
+        'configuracion', 'usuarios', 'roles',
+    ];
 
     /**
      * Módulos de sólo lectura (no tienen `gestionar`).
@@ -44,7 +55,7 @@ final class CatalogoPermisos
      *
      * @var list<string>
      */
-    public const AREAS = ['General', 'Sistema'];
+    public const AREAS = ['General', 'Ventas', 'Catálogo', 'Almacén', 'Sistema'];
 
     /**
      * Cada módulo del catálogo con su nombre en español y su área. `pronto` = todavía no tiene pantalla real
@@ -58,20 +69,38 @@ final class CatalogoPermisos
         return [
             'dashboard' => ['etiqueta' => 'Dashboard', 'area' => 'General'],
 
+            'pedidos' => ['etiqueta' => 'Pedidos', 'area' => 'Ventas'],
+            'ventas' => ['etiqueta' => 'Ventas', 'area' => 'Ventas'],
+            'clientes' => ['etiqueta' => 'Clientes', 'area' => 'Ventas'],
+
+            'productos' => ['etiqueta' => 'Productos', 'area' => 'Catálogo'],
+            'categorias' => ['etiqueta' => 'Categorías', 'area' => 'Catálogo'],
+            'marcas' => ['etiqueta' => 'Marcas', 'area' => 'Catálogo'],
+
+            'inventario' => ['etiqueta' => 'Inventario', 'area' => 'Almacén'],
+            'compras' => ['etiqueta' => 'Compras', 'area' => 'Almacén'],
+            'proveedores' => ['etiqueta' => 'Proveedores', 'area' => 'Almacén'],
+
+            'configuracion' => ['etiqueta' => 'Configuración', 'area' => 'Sistema'],
             'usuarios' => ['etiqueta' => 'Usuarios del panel', 'area' => 'Sistema'],
             'roles' => ['etiqueta' => 'Roles y permisos', 'area' => 'Sistema'],
         ];
     }
 
     /**
-     * Permisos de acción concreta (fuera de `ver`/`gestionar`), con el módulo bajo el que se muestran. Todavía no hay
-     * ninguno. Ejemplo: `'publicaciones.moderar' => ['modulo' => 'publicaciones', 'etiqueta' => 'Moderar']`.
+     * Permisos de acción concreta (fuera de `ver`/`gestionar`), con el módulo bajo el que se muestran.
      *
      * @return array<string, array{modulo: string, etiqueta: string}>
      */
     public static function permisosEspeciales(): array
     {
-        return [];
+        return [
+            'pedidos.cobrar' => ['modulo' => 'pedidos', 'etiqueta' => 'Registrar pagos'],
+            'pedidos.cancelar' => ['modulo' => 'pedidos', 'etiqueta' => 'Cancelar pedidos y anular pagos'],
+            'ventas.descuento' => ['modulo' => 'ventas', 'etiqueta' => 'Dar descuentos'],
+            'productos.costos' => ['modulo' => 'productos', 'etiqueta' => 'Ver costos y ganancias'],
+            'compras.anular' => ['modulo' => 'compras', 'etiqueta' => 'Anular compras'],
+        ];
     }
 
     /**
@@ -84,6 +113,9 @@ final class CatalogoPermisos
         return [
             self::ROL_SUPER => 'Acceso total al panel, incluidos los usuarios y los roles. No se puede modificar.',
             self::ROL_ADMINISTRADOR => 'Todo el panel salvo administrar al personal y los roles.',
+            self::ROL_VENDEDOR => 'Atiende pedidos, registra ventas y cobra. No ve costos, no da descuentos ni cancela.',
+            self::ROL_ALMACEN => 'Compras, proveedores e inventario. No entra a ventas ni pedidos.',
+            self::ROL_CATALOGO => 'Carga productos, categorías y marcas. No ve costos.',
         ];
     }
 
@@ -163,6 +195,18 @@ final class CatalogoPermisos
             self::ROL_SUPER => $todos,
             // Todo, salvo administrar al personal y los roles: eso es del super administrador.
             self::ROL_ADMINISTRADOR => array_values(array_diff($todos, ['usuarios.gestionar', 'roles.gestionar'])),
+            self::ROL_VENDEDOR => [
+                'dashboard.ver', 'pedidos.ver', 'pedidos.gestionar', 'pedidos.cobrar', 'ventas.ver', 'ventas.gestionar',
+                'clientes.ver', 'clientes.gestionar', 'productos.ver', 'inventario.ver',
+            ],
+            self::ROL_ALMACEN => [
+                'dashboard.ver', 'productos.ver', 'productos.costos', 'inventario.ver', 'inventario.gestionar',
+                'compras.ver', 'compras.gestionar', 'proveedores.ver', 'proveedores.gestionar',
+            ],
+            self::ROL_CATALOGO => [
+                'dashboard.ver', 'productos.ver', 'productos.gestionar', 'categorias.ver', 'categorias.gestionar',
+                'marcas.ver', 'marcas.gestionar', 'inventario.ver',
+            ],
         ];
     }
 

@@ -28,6 +28,7 @@ const props = defineProps({
 const MDI = {
     x: 'close',
     plus: 'plus',
+    trendingUp: 'trending-up',
     pencil: 'pencil-outline',
     search: 'magnify',
     chevronRight: 'chevron-right',

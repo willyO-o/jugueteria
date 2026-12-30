@@ -27,7 +27,7 @@ class Empresa extends Model
     protected $fillable = [
         'nombre_comercial', 'eslogan', 'logo', 'logo_oscuro', 'favicon',
         'moneda', 'idioma', 'zona_horaria',
-        'correo_contacto', 'telefono', 'whatsapp', 'horario_atencion', 'redes_sociales',
+        'correo_contacto', 'telefono', 'whatsapp', 'direccion', 'horario_atencion', 'mensaje_entrega', 'redes_sociales',
         'razon_social', 'nit', 'domicilio_fiscal', 'ciudad_fiscal', 'departamento_fiscal',
         'meta_titulo', 'meta_descripcion', 'imagen_og', 'verificacion_google',
     ];

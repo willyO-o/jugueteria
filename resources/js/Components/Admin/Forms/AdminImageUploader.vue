@@ -16,6 +16,8 @@ const props = defineProps({
     error: { type: String, default: null },
     accept: { type: String, default: 'image/jpeg,image/png,image/webp' },
     required: { type: Boolean, default: false },
+    // Sólo informa; el límite real lo valida el servidor.
+    maximoMb: { type: Number, default: 5 },
     // Permite quitar la imagen ya guardada (emite `remove`); sólo para campos opcionales.
     removable: { type: Boolean, default: false },
     // `landscape` (16:9, por defecto) o `portrait` (9:16) — para previsualizar
@@ -120,7 +122,7 @@ function clear() {
             <div v-else class="mp-admin-uploader-empty">
                 <AdminFontIcon name="image" :size="22" />
                 <p class="text-[13px] font-medium text-admin-text">Arrastra una imagen o haz clic</p>
-                <p class="text-xs text-admin-text-muted">JPG, PNG o WEBP · hasta 1 MB</p>
+                <p class="text-xs text-admin-text-muted">JPG, PNG o WEBP · máximo {{ maximoMb }} MB</p>
             </div>
 
             <input ref="input" type="file" :accept="accept" class="hidden" @change="onFile" />

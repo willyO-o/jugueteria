@@ -49,3 +49,6 @@ En `app.js` el layout por defecto se asigna sólo si la página no declaró la c
 
 ## No usar structuredClone sobre props de Vue/Inertia (son proxies reactivos)
 `structuredClone(props.algo)` lanza `DataCloneError` porque los props de una página Inertia llegan envueltos en proxies reactivos de Vue: el componente falla en `setup` y la página queda en blanco. Es invisible para los tests de PHP (no ejecutan JS). Para una copia local editable de datos del servidor (JSON plano) usa `JSON.parse(JSON.stringify(valor))`, o `structuredClone(toRaw(...))` sólo si sabes que no hay proxies anidados.
+
+## Metadatos: `seoMeta` desde el controlador
+Toda página pública pasa el prop `seoMeta` con `App\Support\MetaPublica::para()` y pone `<SeoHead />` sin props. Sin él la página sale `noindex`. Detalle en la skill `storefront-seo` §1.

@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
             // `php artisan administrador:crear`.
             AdministradorInicialSeeder::class,
             EmpresaSeeder::class,
+            CategoriaInicialSeeder::class,
         ]);
     }
 }

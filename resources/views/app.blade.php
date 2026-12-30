@@ -4,19 +4,26 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title inertia>{{ $nombreMarca }}</title>
+        <title inertia>{{ $seoMeta['titulo'] }}</title>
 
-        {{-- SEO base: cada página sobrescribe título/descripción/canonical vía <SeoHead> (Inertia head) --}}
-        @if ($metaDescripcion)
-            <meta name="description" content="{{ $metaDescripcion }}">
+        {{-- SEO en el HTML inicial: WhatsApp y Facebook no ejecutan JavaScript. El atributo `inertia` deja que
+             <SeoHead> reemplace cada etiqueta en vez de duplicarla. --}}
+        @if ($seoMeta['descripcion'] !== '')
+            <meta inertia="description" name="description" content="{{ $seoMeta['descripcion'] }}">
+            <meta inertia="og:description" property="og:description" content="{{ $seoMeta['descripcion'] }}">
         @endif
-        <meta name="robots" content="index, follow">
+        <meta inertia="robots" name="robots" content="{{ $seoMeta['noindex'] ? 'noindex, nofollow' : 'index, follow' }}">
+        <meta inertia="og:title" property="og:title" content="{{ $seoMeta['titulo'] }}">
+        <meta inertia="og:url" property="og:url" content="{{ url()->current() }}">
+        @if ($seoMeta['imagen'])
+            <meta inertia="og:image" property="og:image" content="{{ $seoMeta['imagen'] }}">
+        @endif
         <meta property="og:site_name" content="{{ $nombreMarca }}">
-        <meta property="og:type" content="website">
+        <meta inertia="og:type" property="og:type" content="{{ $seoMeta['tipo'] }}">
         <meta property="og:locale" content="es_BO">
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="theme-color" content="#111111">
-        <link rel="canonical" href="{{ url()->current() }}">
+        <meta name="theme-color" content="#1F5FD6">
+        <link inertia="canonical" rel="canonical" href="{{ url()->current() }}">
 
         {{-- Favicon configurable en `empresa.favicon` (fallback: public/favicon.ico) --}}
         <link rel="icon" href="{{ $faviconUrl }}"@if(\Illuminate\Support\Str::endsWith($faviconUrl, '.svg')) type="image/svg+xml"@endif>
@@ -29,7 +36,7 @@
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family={{ request()->is('admin', 'admin/*') ? 'inter:400,500,600,700' : 'fredoka:500,600|nunito:400,600,700,800' }}&display=swap" rel="stylesheet" />
 
         {{-- Panel admin: fija el tema antes del primer paint para evitar parpadeo (no afecta al storefront). --}}
         <script>

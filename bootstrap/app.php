@@ -4,6 +4,7 @@ use App\Http\Middleware\AutorizarPermisoAdmin;
 use App\Http\Middleware\CerrarSesionDeCuentaInactiva;
 use App\Http\Middleware\ExigirPermisoDeclarado;
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Support\ReglaDeNegocioException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -42,4 +43,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+
+        // Regla de negocio incumplida (sin stock, documento anulado…): vuelve atrás con el aviso, sin ensuciar el log.
+        $exceptions->dontReport(ReglaDeNegocioException::class);
+        $exceptions->render(fn (ReglaDeNegocioException $excepcion, Request $request) => $request->expectsJson()
+            ? response()->json(['message' => $excepcion->getMessage()], 422)
+            : back()->withInput()->with('error', $excepcion->getMessage()));
     })->create();

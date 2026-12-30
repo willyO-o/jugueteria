@@ -1,5 +1,6 @@
 <script setup>
 import StoreHeader from '@/Components/Storefront/Layout/StoreHeader.vue';
+import StoreAviso from '@/Components/Storefront/Layout/StoreAviso.vue';
 import StoreFooter from '@/Components/Storefront/Layout/StoreFooter.vue';
 
 /**
@@ -9,11 +10,13 @@ import StoreFooter from '@/Components/Storefront/Layout/StoreFooter.vue';
 </script>
 
 <template>
-    <div class="flex min-h-screen flex-col bg-white text-primary">
+    <div class="flex min-h-screen flex-col bg-white text-dark">
+        <a href="#contenido" class="mp-saltar">Ir al contenido</a>
         <StoreHeader />
-        <main class="flex-1">
+        <main id="contenido" class="flex-1">
             <slot />
         </main>
         <StoreFooter />
+        <StoreAviso />
     </div>
 </template>

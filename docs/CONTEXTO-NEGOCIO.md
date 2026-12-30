@@ -4,10 +4,16 @@
 
 ## 1. Qué es
 
-Tienda en línea de **juguetes** con un enfoque similar a **Facebook Marketplace**.
+Tienda en línea de **juguetes** con un enfoque similar a **Facebook Marketplace** (definido el 2026-12-30):
 
-**Por definir con el usuario:** quién publica (cualquier persona o sólo la tienda), si hay pago en línea o el trato es
-directo, contacto entre comprador y vendedor, moderación, categorías, entrega y marca visual.
+- **Una sola tienda.** Sólo ella publica; el público ve el catálogo y arma un carrito sin crear cuenta.
+- **Pago por interno de WhatsApp.** No hay pago en línea: el personal registra el cobro (efectivo, QR, transferencia).
+- **Entrega** a coordinar en La Paz y El Alto; al resto del país, **envío por pagar** (el flete lo paga quien recibe).
+- **Categorías** dinámicas y multinivel, y **marcas**.
+- **Personal** con distintos roles y permisos.
+- **Marca:** sin nombre ni logo definitivos. Paleta provisional azul, rosa y amarillo sobre blanco.
+
+**Por definir:** nombre y logo, número de WhatsApp, facturación.
 
 ## 2. País y moneda (heredado de tienda-ropa, por confirmar)
 

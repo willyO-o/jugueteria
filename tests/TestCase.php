@@ -24,6 +24,17 @@ abstract class TestCase extends BaseTestCase
         }
     }
 
+    /**
+     * Cada petición de una prueba empieza sin lo que otra dejó en memoria (`ArbolCategorias`, `Carrito`), como en
+     * producción, donde cada una es un proceso nuevo.
+     */
+    public function call($method, $uri, $parameters = [], $cookies = [], $files = [], $server = [], $content = null)
+    {
+        $this->app->forgetScopedInstances();
+
+        return parent::call($method, $uri, $parameters, $cookies, $files, $server, $content);
+    }
+
     /** Inicia sesión en el panel (guard `admin`) con el rol indicado. */
     protected function actingAsAdmin(string $rol = CatalogoPermisos::ROL_SUPER): Administrador
     {

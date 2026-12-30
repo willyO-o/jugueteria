@@ -11,16 +11,11 @@ Complementa a `mariplace-storefront (pendiente de crear)` (diseño/arquitectura)
 
 ---
 
-## 1. Regla de oro: SSR o metadatos server-side en producción
+## 1. Regla de oro: los metadatos los arma el servidor
 
-El proyecto hoy **no tiene SSR**. `SeoHead.vue` / `JsonLd.vue` usan `<Head>` de Inertia, que inyecta los tags **en el cliente**. Googlebot renderiza JS y los ve, pero otros crawlers y algunos previews sociales no.
+WhatsApp y Facebook no ejecutan JavaScript. Cada controlador público pasa `'seoMeta' => MetaPublica::para(titulo, descripcion, imagen, tipo, noindex)`; `app.blade.php` lo pinta en el HTML inicial y `<SeoHead />` (sin props) lo mantiene al navegar. Toda etiqueta de `app.blade.php` que también emita `SeoHead` lleva `inertia="clave"` igual a su `head-key`, o quedaría duplicada. Una página sin `seoMeta` sale con `noindex`.
 
-**Antes de lanzar a producción, hacer UNA de estas dos:**
-
-1. **Habilitar Inertia SSR** (recomendado) — `resources/js/ssr.js`, build SSR en `vite.config.js`, `php artisan inertia:start-ssr` como proceso. `SeoHead`/`JsonLd` ya son compatibles: al activar SSR sus tags pasan a renderizarse en el HTML inicial sin tocar nada más.
-2. **Render server-side de los metadatos críticos** — que los controladores (`HomeController`, `ProductController`, contenido) pasen un array `seoMeta` y `app.blade.php` lo pinte en `<head>` antes de que cargue el JS.
-
-Mientras se maqueta, el enfoque cliente es aceptable. No dar por "terminado el SEO" hasta resolver este punto.
+El JSON-LD sigue generándose en el cliente (no hay SSR): Google lo ve, otros rastreadores no.
 
 ---
 
@@ -37,20 +32,7 @@ Mientras se maqueta, el enfoque cliente es aceptable. No dar por "terminado el S
 
 ## 3. Metadatos por página — usar `SeoHead.vue`
 
-Cada page component del storefront renderiza **`<SeoHead>`** (reemplaza a `<Head title>` de Inertia). Nunca poner `<meta>` sueltos en páginas.
-
-```vue
-<SeoHead
-    title="Blazer estructurado lino"
-    description="Blazer de lino con hombro estructurado. Envío a todo el país y cambios fáciles."
-    type="product"
-    :image="product.images?.[0]?.url"
-/>
-```
-
-Props: `title` (sin sufijo de marca — `SeoHead` añade `| Mariplace`), `description` (120–160 caracteres, única por página), `image` (absoluta o relativa; se resuelve contra `seo.baseUrl`), `type` (`website` | `product` | `article`), `canonical` (por defecto la URL actual, sin query), `noindex`.
-
-`SeoHead` emite, con `head-key` para deduplicar: `<title>`, `description`, `robots`, `link canonical`, `og:title/description/type/url/image`, `twitter:title/description/image`.
+Cada página pública renderiza `<SeoHead />` y su controlador pasa `seoMeta` (ver §1). Nunca `<meta>` sueltos en páginas. La descripción, única por página; se recorta a 157 caracteres.
 
 El prop compartido **`seo`** (`HandleInertiaRequests::share`) trae `siteName`, `baseUrl`, `canonical`, `locale`. Los defaults estáticos (og:site_name, og:locale, theme-color, twitter:card) viven en `app.blade.php`.
 

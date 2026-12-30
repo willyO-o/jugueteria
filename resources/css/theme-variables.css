@@ -1,6 +1,7 @@
 /**
  * theme-variables.css
- * Fuente de verdad única de la paleta de marca (Mariplace) — PROVISIONAL: neutra hasta definir la marca.
+ * Fuente de verdad única de la paleta de marca (Mariplace): azul, rosa y amarillo sobre blanco.
+ * PROVISIONAL hasta tener el logo definitivo (D-009).
  *
  * Formato: cada color va como triplete RGB separado por espacios ("R G B"),
  * SIN "#" y SIN envolver en "rgb()". Esto permite que Tailwind construya
@@ -19,14 +20,18 @@
   color-scheme: light;
 
   /* ---------- Marca principal ---------- */
-  --color-primary: 0 0 0;                 /* #000000 — negro editorial, CTA principal */
+  --color-primary: 31 95 214;             /* #1F5FD6 — azul: botones y enlaces */
   --color-primary-foreground: 255 255 255;
 
-  --color-secondary: 74 74 74;            /* #4A4A4A — gris carbón */
+  --color-secondary: 214 51 124;          /* #D6337C — rosa: ofertas y acentos */
   --color-secondary-foreground: 255 255 255;
 
+  /* Amarillo: sólo de fondo, siempre con texto oscuro (sobre blanco no se lee). */
+  --color-accent: 255 210 63;             /* #FFD23F */
+  --color-accent-foreground: 27 37 89;
+
   /* ---------- Estados funcionales ---------- */
-  --color-success: 40 122 75;             /* #287A4B */
+  --color-success: 15 122 65;             /* #0F7A41 */
   --color-success-foreground: 255 255 255;
 
   --color-danger: 215 25 32;              /* #D71920 — alias semántico: "sale" */
@@ -35,27 +40,27 @@
   --color-warning: 166 106 0;             /* #A66A00 */
   --color-warning-foreground: 255 255 255;
 
-  --color-info: 62 111 168;               /* #3E6FA8 — azul editorial discreto */
+  --color-info: 31 95 214;                /* #1F5FD6 */
   --color-info-foreground: 255 255 255;
 
   /* ---------- Neutros ---------- */
-  --color-light: 245 245 245;             /* #F5F5F5 */
-  --color-light-foreground: 17 17 17;
+  --color-light: 242 246 253;             /* #F2F6FD — blanco azulado */
+  --color-light-foreground: 27 37 89;
 
-  --color-dark: 17 17 17;                 /* #111111 */
+  --color-dark: 27 37 89;                 /* #1B2559 — azul marino: texto y pie */
   --color-dark-foreground: 255 255 255;
 
-  --color-border: 214 214 214;            /* #D6D6D6 */
-  --color-muted: 119 119 119;             /* #777777 */
+  --color-border: 217 225 240;            /* #D9E1F0 */
+  --color-muted: 88 98 130;               /* #586282 */
 
   --color-body-bg: 255 255 255;           /* #FFFFFF */
-  --color-body-color: 17 17 17;           /* #111111 */
+  --color-body-color: 27 37 89;           /* #1B2559 */
 
   /* ---------- Forma ---------- */
-  /* Estructura (cards, tiles de imagen, badges): esquinas casi rectas. */
-  --radius-base: 0px;
-  --radius-sm: 2px;
+  /* Estructura (tarjetas, imágenes, paneles). */
+  --radius-base: 14px;
+  --radius-sm: 6px;
   /* Controles interactivos (botones, inputs, chips): redondeados. */
-  --radius-control: 8px;
+  --radius-control: 12px;
   --radius-pill: 9999px;
 }

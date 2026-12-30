@@ -12,21 +12,29 @@
 
 @layer components {
 
-  /* ---------- Contenedor y secciones ---------- */
+  /* ---------- Contenedor, secciones y títulos ---------- */
   .mp-container {
-    @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6;
+    @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6;
   }
   .mp-section {
-    @apply mp-container py-12;
+    @apply mp-container py-10 sm:py-14;
   }
   .mp-section-title {
-    @apply mb-6 text-[22px] font-semibold text-primary;
+    @apply font-display text-2xl font-semibold text-dark sm:text-[28px];
   }
   .mp-page-title {
-    @apply text-[26px] font-semibold text-primary sm:text-[32px];
+    @apply font-display text-[28px] font-semibold leading-tight text-dark sm:text-4xl;
+    text-wrap: balance;
   }
   .mp-page-lede {
-    @apply mt-3 max-w-xl text-sm leading-relaxed text-muted;
+    @apply mt-2 max-w-2xl text-base leading-relaxed text-muted;
+  }
+  .mp-link {
+    @apply font-bold text-primary underline-offset-4 hover:underline;
+  }
+  .mp-saltar {
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-control
+           focus:bg-dark focus:px-4 focus:py-2 focus:text-white;
   }
 
   /* ---------- Cabecera y pie ---------- */
@@ -34,30 +42,111 @@
     @apply sticky top-0 z-40 border-b border-border bg-white;
   }
   .mp-navlink {
-    @apply rounded-control px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-light;
+    @apply inline-flex items-center whitespace-nowrap rounded-control px-3 py-2 text-[15px] font-bold text-dark
+           transition-colors hover:bg-light hover:text-primary;
+  }
+  .mp-navlink-activo { @apply bg-light text-primary; }
+  .mp-boton-icono {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-control text-dark transition-colors
+           hover:bg-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark;
   }
   .mp-footer {
-    @apply border-t border-border py-6 text-sm text-muted;
+    @apply mt-auto bg-dark py-12 text-[15px] text-white/80;
   }
+  .mp-footer a { @apply hover:text-white hover:underline; }
+
+  /* ---------- Ladrillo de construcción (categorías) ---------- */
+  .mp-ladrillo {
+    @apply relative flex min-h-[92px] items-end gap-3 rounded-sm p-4 font-display text-lg font-medium leading-tight
+           transition-transform duration-150 hover:-translate-y-1
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-dark;
+  }
+  /* Los dos botones de encaje; toman el color del ladrillo. */
+  .mp-ladrillo::before,
+  .mp-ladrillo::after {
+    content: '';
+    background-color: inherit;
+    @apply absolute -top-2 h-2 w-9 rounded-t-[4px];
+  }
+  .mp-ladrillo::before { @apply left-5; }
+  .mp-ladrillo::after { @apply right-5; }
+
+  /* Piezas de la ilustración de la portada: caen y encajan una sola vez. */
+  .mp-pieza { animation: mp-encajar 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  @media (prefers-reduced-motion: reduce) {
+    .mp-pieza { animation: none; }
+    .mp-ladrillo { @apply transition-none hover:translate-y-0; }
+  }
+
+  /* ---------- Tarjeta de producto ---------- */
+  .mp-grilla {
+    @apply grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-4 lg:grid-cols-4;
+  }
+  .mp-foto {
+    @apply relative block aspect-square overflow-hidden rounded bg-light;
+  }
+  .mp-foto img { @apply h-full w-full object-cover; }
+  .mp-tarjeta-agregar {
+    @apply absolute bottom-2 right-2 inline-flex h-11 w-11 items-center justify-center rounded-control bg-primary
+           text-primary-foreground shadow-md transition-colors hover:bg-dark disabled:opacity-60
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark;
+  }
+  .mp-precio { @apply font-display font-semibold text-dark; }
+  .mp-precio-oferta { @apply text-secondary; }
+
+  /* ---------- Filtros y chips ---------- */
+  .mp-filtro-titulo { @apply mb-2 text-[15px] font-extrabold text-dark; }
+  .mp-categoria {
+    @apply block rounded-control px-3 py-2 text-[15px] text-dark transition-colors hover:bg-light;
+  }
+  .mp-categoria-activa { @apply bg-light font-extrabold text-primary; }
+  .mp-chip {
+    @apply inline-flex min-h-[36px] items-center gap-1.5 rounded-pill border border-border bg-white px-3 text-sm font-bold
+           text-dark transition-colors hover:border-primary hover:text-primary;
+  }
+  .mp-chip-activo { @apply border-primary bg-primary text-primary-foreground hover:text-primary-foreground; }
 
   /* ---------- Formularios ---------- */
   .mp-label {
-    @apply mb-1 block text-xs font-medium text-secondary;
+    @apply mb-1.5 block text-[15px] font-bold text-dark;
   }
+  /* 16px en móvil: con menos, iOS hace zoom al enfocar. */
   .mp-field {
-    @apply w-full rounded-control border border-border bg-white px-3 py-2.5 text-sm text-primary
-           placeholder:text-muted focus:border-primary focus:outline-none focus:ring-0;
+    @apply w-full rounded-control border border-border bg-white px-3.5 py-2.5 text-base text-dark sm:text-[15px]
+           placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20;
   }
+  .mp-field[aria-invalid='true'] { @apply border-danger; }
   .mp-field[readonly] {
-    @apply cursor-not-allowed bg-light text-secondary focus:border-border;
+    @apply cursor-not-allowed bg-light text-muted focus:border-border;
+  }
+  .mp-error { @apply mt-1.5 text-sm font-bold text-danger; }
+  .mp-opcion {
+    @apply flex cursor-pointer items-start gap-3 rounded-control border border-border p-4 transition-colors hover:border-primary
+           has-[:checked]:border-primary has-[:checked]:bg-light
+           has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-dark;
+  }
+
+  /* ---------- Panel lateral (<dialog>) ---------- */
+  .mp-panel {
+    @apply m-0 h-dvh max-h-none w-[min(88vw,360px)] max-w-none overflow-y-auto overscroll-contain bg-white p-0 text-dark;
+  }
+  .mp-panel::backdrop { background-color: rgb(var(--color-dark) / 0.5); }
+
+  .mp-aviso {
+    @apply fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-md items-center gap-3 rounded bg-dark px-4 py-3 text-[15px]
+           text-white shadow-xl sm:left-auto sm:right-6 sm:mx-0;
   }
 
   /* ---------- Acordeón (Accordion.vue) ---------- */
   .mp-accordion-trigger {
     @apply flex w-full items-center justify-between border-b border-border py-4 text-left
-           text-sm font-semibold text-primary;
+           text-base font-bold text-dark;
   }
   .mp-accordion-panel {
-    @apply border-b border-border py-4 text-sm leading-relaxed text-muted;
+    @apply border-b border-border py-4 text-[15px] leading-relaxed text-muted;
   }
+}
+
+@keyframes mp-encajar {
+  from { opacity: 0; transform: translateY(-36px); }
 }

@@ -85,3 +85,8 @@ export function calcularMargen(neto, costo) {
 }
 
 export { SIMBOLO };
+
+/** Importe tecleado → centavos enteros, para sumar y multiplicar sin error de float. */
+export function aCentavos(valor) {
+    return Math.round(aNumero(valor) * 100);
+}
