@@ -1,0 +1,130 @@
+/**
+ * admin-components.css
+ *
+ * Primitivas de UI del panel administrativo con nomenclatura tipo Bootstrap,
+ * implementadas 100% con @apply de Tailwind sobre los tokens `--admin-*`
+ * (admin-theme-variables.css). NO reutiliza los `.btn-*` / `.badge-*` / `.card`
+ * editoriales del storefront (uppercase, tracking amplio, radio 0).
+ *
+ * Import en resources/css/app.css, después de las hojas del storefront.
+ * Reglas de uso: .claude/skills/mariplace-admin-control-center/references/design-tokens.md
+ */
+
+@layer components {
+
+  /* ==================== BOTONES ==================== */
+
+  .btn-admin {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap
+           px-3.5 py-2 text-[13px] font-medium leading-none
+           border border-transparent rounded-admin
+           transition-colors duration-150 ease-out
+           disabled:opacity-50 disabled:pointer-events-none
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
+           focus-visible:outline-admin-primary;
+  }
+
+  .btn-admin-sm { @apply px-2.5 py-1.5 text-xs; }
+  .btn-admin-lg { @apply px-5 py-2.5 text-sm; }
+  .btn-admin-icon { @apply p-2; }
+
+  .btn-admin-primary   { @apply bg-admin-primary text-admin-primary-foreground hover:bg-admin-primary-dark; }
+  .btn-admin-secondary { @apply bg-admin-surface text-admin-text border-admin-border hover:bg-admin-surface-alt; }
+  .btn-admin-ghost     { @apply bg-transparent text-admin-text-secondary hover:bg-admin-surface-alt hover:text-admin-text; }
+  .btn-admin-danger    { @apply bg-admin-danger text-white hover:opacity-90; }
+
+  /* Verde — RESERVADO a "Agregar pago" (paridad con el CTA verde de checkout). */
+  .btn-admin-success   { @apply bg-admin-success text-white hover:opacity-90; }
+
+  /* ==================== BADGES ==================== */
+
+  .badge-admin {
+    @apply inline-flex items-center gap-1.5
+           px-2 py-0.5 text-[11px] font-medium leading-tight
+           rounded-admin-sm border;
+  }
+  .badge-admin-dot { @apply h-1.5 w-1.5 rounded-full bg-current; }
+
+  .badge-admin-neutral { @apply bg-admin-surface-alt text-admin-text-secondary border-admin-border; }
+  .badge-admin-primary { @apply bg-admin-primary-soft text-admin-primary-dark border-transparent; }
+  .badge-admin-success { @apply bg-admin-success-soft text-admin-success border-transparent; }
+  .badge-admin-warning { @apply bg-admin-warning-soft text-admin-warning border-transparent; }
+  .badge-admin-danger  { @apply bg-admin-danger-soft text-admin-danger border-transparent; }
+  .badge-admin-info    { @apply bg-admin-info-soft text-admin-info border-transparent; }
+
+  /* ==================== CARDS ==================== */
+
+  .card-admin {
+    @apply bg-admin-surface border border-admin-border rounded-admin-lg;
+  }
+  .card-admin-header {
+    @apply flex items-center justify-between gap-3 px-5 py-4 border-b border-admin-border;
+  }
+  .card-admin-title {
+    @apply text-sm font-semibold text-admin-text;
+  }
+  .card-admin-body {
+    @apply p-5;
+  }
+
+  /* ==================== INPUTS ==================== */
+  /* @tailwindcss/forms ya normaliza; aquí solo la piel del admin. */
+
+  .input-admin {
+    @apply block w-full rounded-admin border-admin-border bg-admin-surface
+           px-3 py-2 text-[13px] text-admin-text placeholder:text-admin-text-muted
+           focus:border-admin-primary focus:ring-1 focus:ring-admin-primary;
+  }
+  .label-admin {
+    @apply mb-1.5 block text-xs font-medium text-admin-text-secondary;
+  }
+  .hint-admin  { @apply mt-1 text-xs text-admin-text-muted; }
+  .error-admin { @apply mt-1 text-xs text-admin-danger; }
+  .hint-admin-warning {
+    @apply mt-1 flex items-center gap-1.5 text-xs text-admin-warning;
+  }
+
+  /* ==================== FORMULARIOS (composición) ==================== */
+  /* Utilidades tipo Bootstrap para no repetir el mismo HTML en cada formulario. */
+
+  /* Fila de campo: apila label + control + hint/error. */
+  .field-admin { @apply space-y-1.5; }
+  .field-admin > .label-admin { @apply mb-0; }
+
+  /* Rejillas de campos. Reemplazan `grid grid-cols-1 gap-4 sm:grid-cols-2` repetido. */
+  .form-grid-admin   { @apply grid grid-cols-1 gap-4 sm:grid-cols-2; }
+  .form-grid-admin-3 { @apply grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3; }
+
+  /* Toggle: <button role="switch" :aria-checked> controlado por Vue. */
+  .switch-admin {
+    @apply relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full
+           bg-admin-border transition-colors
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-admin-primary
+           disabled:cursor-default disabled:opacity-50;
+  }
+  .switch-admin[aria-checked='true'] { @apply bg-admin-primary; }
+  .switch-admin-thumb {
+    @apply pointer-events-none absolute left-0.5 h-4 w-4 rounded-full bg-white shadow-sm transition-transform;
+  }
+  .switch-admin[aria-checked='true'] .switch-admin-thumb { @apply translate-x-4; }
+  .switch-row-admin {
+    @apply flex items-start justify-between gap-4 py-1.5;
+  }
+
+  /* ==================== CONFIGURACIÓN (layout) ==================== */
+  .settings-layout { @apply grid gap-6 lg:grid-cols-[14rem_1fr]; }
+  .settings-tabs   { @apply flex gap-1 overflow-x-auto lg:flex-col; }
+  /* Sección activa del riel: texto en el color primario (el fondo suave lo pone `.mp-admin-nav-item-active`). */
+  .settings-tabs .mp-admin-nav-item-active { @apply text-admin-primary hover:text-admin-primary; }
+  /* Título de cada grupo del riel: sólo en escritorio (en móvil el riel es una fila con scroll). */
+  .settings-tabs-group {
+    @apply hidden px-2.5 pb-0.5 pt-4 text-[10px] font-semibold uppercase tracking-[0.12em]
+           text-admin-text-muted first:pt-0 lg:block;
+  }
+  .settings-savebar {
+    @apply sticky bottom-0 z-10 -mx-5 -mb-5 mt-2 flex items-center justify-end gap-2
+           border-t border-admin-border bg-admin-surface/95 px-5 py-3 backdrop-blur;
+  }
+  .settings-savebar-dirty { @apply text-xs text-admin-text-muted; }
+
+}

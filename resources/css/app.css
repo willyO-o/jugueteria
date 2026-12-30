@@ -1,0 +1,12 @@
+@import './theme-variables.css';
+@import './bootstrap-components.css';
+@import './storefront.css';
+
+/* Panel administrativo — sistema de estilos separado (namespace --admin-* / mp-admin-). */
+@import './admin-theme-variables.css';
+@import './admin-components.css';
+@import './admin.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

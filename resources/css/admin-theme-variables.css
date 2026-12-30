@@ -1,0 +1,116 @@
+/**
+ * admin-theme-variables.css
+ * Fuente de verdad ÚNICA de la paleta del panel administrativo (Control Center).
+ *
+ * Sistema deliberadamente separado del storefront: aquí NO se usan los tokens
+ * `--color-*` de theme-variables.css. Mismo mecanismo (triplete RGB "R G B" sin
+ * "#", consumido por `withOpacity` en tailwind.config.js), namespace propio
+ * `--admin-*` para que existan `bg-admin-primary`, `text-admin-text-secondary`,
+ * `bg-admin-success/10`, etc.
+ *
+ * Retheming del admin = editar SOLO este archivo.
+ * Valores: .claude/skills/mariplace-admin-control-center/references/design-tokens.md
+ *
+ * Modo oscuro: AdminLayout marca `<html data-admin-theme="light|dark">` (elección
+ * del usuario, persistida en localStorage). Si el atributo no está presente se
+ * respeta `prefers-color-scheme`. El storefront no usa ningún token `--admin-*`,
+ * así que estas reglas nunca lo afectan.
+ */
+
+:root {
+  /* ---------- Primario (interacción: nav activa, CTA, foco) ---------- */
+  --admin-primary: 99 91 255;            /* #635BFF */
+  --admin-primary-dark: 81 71 232;       /* #5147E8 */
+  --admin-primary-soft: 238 236 255;     /* #EEECFF */
+  --admin-primary-foreground: 255 255 255;
+
+  /* ---------- Neutros ---------- */
+  --admin-bg: 247 247 250;               /* #F7F7FA — fondo de app */
+  --admin-surface: 255 255 255;          /* #FFFFFF — cards, paneles */
+  --admin-surface-alt: 249 249 252;      /* #F9F9FC — filas alternas, headers de tabla */
+  --admin-border: 231 231 238;           /* #E7E7EE */
+  --admin-shadow: 23 23 40;              /* base de sombras/elevación (se usa con alpha) */
+
+  --admin-text: 37 37 50;                /* #252532 */
+  --admin-text-secondary: 102 102 117;   /* #666675 */
+  --admin-text-muted: 146 146 163;       /* #9292A3 */
+
+  /* ---------- Semánticos (solo estado: pagado/pendiente/error/info) ---------- */
+  --admin-success: 22 164 106;           /* #16A46A */
+  --admin-success-soft: 231 248 240;     /* #E7F8F0 */
+  --admin-warning: 233 154 43;           /* #E99A2B */
+  --admin-warning-soft: 255 243 222;     /* #FFF3DE */
+  --admin-danger: 229 72 77;             /* #E5484D */
+  --admin-danger-soft: 253 235 236;      /* #FDEBEC */
+  --admin-info: 45 156 219;              /* #2D9CDB */
+  --admin-info-soft: 232 245 252;        /* #E8F5FC */
+}
+
+/* ==========================================================================
+   Modo oscuro — slate azulado con el mismo acento índigo (más claro para
+   contraste sobre superficies oscuras). Los "-soft" pasan a tintes oscuros;
+   el color de estado sigue siendo brillante para leerse encima.
+   ========================================================================== */
+
+/* Elección explícita del usuario (gana en ambos sentidos). */
+:root[data-admin-theme='dark'] {
+  color-scheme: dark;
+
+  --admin-primary: 129 122 255;          /* #817AFF */
+  --admin-primary-dark: 145 138 255;     /* #918AFF — hover más claro en oscuro */
+  --admin-primary-soft: 43 40 66;        /* #2B2842 */
+  --admin-primary-foreground: 255 255 255;
+
+  --admin-bg: 22 22 31;                  /* #16161F */
+  --admin-surface: 30 30 42;             /* #1E1E2A */
+  --admin-surface-alt: 38 38 52;         /* #262634 */
+  --admin-border: 45 45 60;              /* #2D2D3C */
+  --admin-shadow: 0 0 0;                 /* negro puro: sombra real sobre superficies oscuras */
+
+  --admin-text: 226 226 235;             /* #E2E2EB */
+  --admin-text-secondary: 165 165 184;   /* #A5A5B8 */
+  --admin-text-muted: 122 122 140;       /* #7A7A8C */
+
+  --admin-success: 45 199 132;           /* #2DC784 */
+  --admin-success-soft: 20 42 33;        /* #142A21 */
+  --admin-warning: 240 175 74;           /* #F0AF4A */
+  --admin-warning-soft: 46 37 20;        /* #2E2514 */
+  --admin-danger: 242 106 111;           /* #F26A6F */
+  --admin-danger-soft: 46 26 28;         /* #2E1A1C */
+  --admin-info: 66 176 235;              /* #42B0EB */
+  --admin-info-soft: 20 38 47;           /* #14262F */
+}
+
+/* Sin elección explícita (pero SÍ en una página del admin: el atributo existe) →
+   seguir la preferencia del sistema. El `[data-admin-theme]` es imprescindible:
+   sin él, esta regla también afectaría al storefront (que nunca lleva el atributo)
+   y le metería `color-scheme: dark`. */
+@media (prefers-color-scheme: dark) {
+  :root[data-admin-theme]:not([data-admin-theme='light']) {
+    color-scheme: dark;
+
+    --admin-primary: 129 122 255;
+    --admin-primary-dark: 145 138 255;
+    --admin-primary-soft: 43 40 66;
+    --admin-primary-foreground: 255 255 255;
+
+    --admin-bg: 22 22 31;
+    --admin-surface: 30 30 42;
+    --admin-surface-alt: 38 38 52;
+    --admin-border: 45 45 60;
+    --admin-shadow: 0 0 0;
+
+    --admin-text: 226 226 235;
+    --admin-text-secondary: 165 165 184;
+    --admin-text-muted: 122 122 140;
+
+    --admin-success: 45 199 132;
+    --admin-success-soft: 20 42 33;
+    --admin-warning: 240 175 74;
+    --admin-warning-soft: 46 37 20;
+    --admin-danger: 242 106 111;
+    --admin-danger-soft: 46 26 28;
+    --admin-info: 66 176 235;
+    --admin-info-soft: 20 38 47;
+  }
+}

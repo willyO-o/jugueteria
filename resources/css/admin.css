@@ -1,0 +1,917 @@
+/**
+ * admin.css
+ *
+ * Clases de composición específicas del panel administrativo (Control Center).
+ * Regla del proyecto: el CSS custom NO vive dentro de los .vue — va aquí, como
+ * `@layer components`, sobre utilidades de Tailwind + los tokens `--admin-*`.
+ *
+ * Import en resources/css/app.css DESPUÉS de las hojas del storefront.
+ * Convención: toda clase custom del admin lleva prefijo `mp-admin-`.
+ */
+
+@layer components {
+
+  /* ---------- Estabilidad de layout ----------
+     Reserva el ancho de la scrollbar vertical SIEMPRE en el admin, haya o no
+     contenido para hacer scroll en ese momento. Sin esto, al bloquear el
+     scroll del body para un overlay de página completa (`useScrollLock` —
+     modales, etc.) la scrollbar del documento desaparece, el documento se
+     ensancha de golpe por ese ancho, y ese salto de layout pasa detrás del
+     fondo semitransparente del overlay mientras hace fade-in — se ve como un
+     "salto" al abrir. Con el gutter siempre reservado, ese ancho nunca
+     cambia. Sólo en el admin: el storefront no bloquea scroll de esta forma. */
+  html[data-admin-theme] {
+    scrollbar-gutter: stable;
+  }
+
+  /* ---------- Icono con webfont (AdminFontIcon) ----------
+     Una <i> de icon font no centra su glifo dentro de su propia caja como sí
+     lo hacía el viewBox del <svg> de AdminIcon — se fuerza aquí para que el
+     tamaño (`size`) siga comportándose como una caja cuadrada consistente. */
+  .mp-admin-icon-font {
+    @apply inline-flex flex-none items-center justify-center text-center not-italic leading-none;
+  }
+  /* Tamaños fijos — ver `TAMANOS` en AdminFontIcon.vue. */
+  .mp-admin-icon-10 { @apply h-[10px] w-[10px] text-[10px]; }
+  .mp-admin-icon-12 { @apply h-[12px] w-[12px] text-[12px]; }
+  .mp-admin-icon-13 { @apply h-[13px] w-[13px] text-[13px]; }
+  .mp-admin-icon-14 { @apply h-[14px] w-[14px] text-[14px]; }
+  .mp-admin-icon-15 { @apply h-[15px] w-[15px] text-[15px]; }
+  .mp-admin-icon-16 { @apply h-[16px] w-[16px] text-[16px]; }
+  .mp-admin-icon-18 { @apply h-[18px] w-[18px] text-[18px]; }
+  .mp-admin-icon-20 { @apply h-[20px] w-[20px] text-[20px]; }
+  .mp-admin-icon-22 { @apply h-[22px] w-[22px] text-[22px]; }
+  .mp-admin-icon-28 { @apply h-[28px] w-[28px] text-[28px]; }
+  .mp-admin-icon-40 { @apply h-[40px] w-[40px] text-[40px]; }
+
+  /* ---------- Acceso (sin sesión) ---------- */
+  .mp-admin-guest {
+    @apply min-h-screen bg-admin-bg text-admin-text font-admin antialiased;
+  }
+  .mp-admin-login {
+    @apply flex min-h-screen items-center justify-center px-4 py-10;
+  }
+  .mp-admin-login-card {
+    @apply w-full max-w-sm rounded-admin-lg border border-admin-border bg-admin-surface p-6;
+  }
+
+  /* ---------- Shell ---------- */
+  .mp-admin-shell {
+    @apply min-h-screen bg-admin-bg text-admin-text font-admin antialiased;
+  }
+  .mp-admin-body {
+    @apply flex min-h-screen;
+  }
+  .mp-admin-main {
+    @apply flex min-w-0 flex-1 flex-col;
+  }
+  .mp-admin-content {
+    @apply mx-auto w-full max-w-[1500px] flex-1 px-4 py-6 sm:px-6 lg:px-8;
+  }
+
+  /* ---------- Sidebar ----------
+     Elevado por encima del topbar (z-40 > z-30). La sombra cae a lo largo de
+     todo el borde derecho y se derrama sobre la cabecera: el sidebar se lee
+     como una capa por encima de ella. */
+  .mp-admin-sidebar {
+    @apply sticky top-0 z-40 hidden h-screen shrink-0 flex-col
+           bg-admin-surface transition-[width] duration-200 ease-out lg:flex;
+    box-shadow:
+      1px 0 0 0 rgb(var(--admin-border)),
+      14px 0 30px -6px rgb(var(--admin-shadow) / 0.12),
+      5px 0 12px -4px rgb(var(--admin-shadow) / 0.08);
+  }
+  /* Franja superior del sidebar: proyecta sombra hacia abajo sobre la
+     navegación, alineada con la elevación del topbar. */
+  .mp-admin-sidebar-header {
+    @apply relative z-10 flex h-16 shrink-0 items-center gap-2.5 px-4;
+    box-shadow: 0 10px 20px -12px rgb(var(--admin-shadow) / 0.01);
+  }
+  /* Inicial del nombre de la tienda (AdminMarcaInicial.vue; el nombre sale de `empresa`). */
+  .mp-admin-marca-inicial {
+    @apply flex h-8 w-8 shrink-0 select-none items-center justify-center rounded-admin bg-admin-primary text-sm font-bold text-white;
+  }
+  .mp-admin-marca-inicial-md {
+    @apply h-9 w-9;
+  }
+  /* Con favicon: la imagen manda (sin el fondo primario detrás). */
+  .mp-admin-marca-inicial-imagen {
+    @apply overflow-hidden bg-transparent;
+  }
+  .mp-admin-nav {
+    @apply flex-1 space-y-6 overflow-y-auto overflow-x-hidden px-3 py-4;
+    /* Scrollbar fina, sin botones de flecha, discreta hasta el hover. */
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+  .mp-admin-nav:hover,
+  .mp-admin-nav:focus-within {
+    scrollbar-color: rgb(var(--admin-text-muted) / 0.4) transparent;
+  }
+  .mp-admin-nav::-webkit-scrollbar {
+    width: 6px;
+  }
+  .mp-admin-nav::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+  .mp-admin-nav::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .mp-admin-nav::-webkit-scrollbar-thumb {
+    background-color: transparent;
+    border-radius: 9999px;
+    transition: background-color 150ms ease-out;
+  }
+  .mp-admin-nav:hover::-webkit-scrollbar-thumb,
+  .mp-admin-nav:focus-within::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--admin-text-muted) / 0.35);
+  }
+  .mp-admin-nav::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(var(--admin-text-muted) / 0.6);
+  }
+  .mp-admin-nav-group-label {
+    @apply px-2 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-admin-text-muted;
+  }
+  .mp-admin-nav-item {
+    @apply flex items-center gap-3 rounded-admin px-2.5 py-2 text-[13px] font-medium
+           text-admin-text-secondary transition-colors
+           hover:bg-admin-surface-alt hover:text-admin-text;
+  }
+  .mp-admin-nav-item-active {
+    @apply bg-admin-primary-soft text-admin-primary-dark hover:bg-admin-primary-soft hover:text-admin-primary-dark;
+  }
+  .mp-admin-nav-icon {
+    @apply h-[18px] w-[18px] shrink-0;
+  }
+  /* Chevron del submenú acordeón: rota 180° al abrir (clase `rotate-180` en el template). */
+  .mp-admin-nav-caret {
+    @apply ml-auto h-4 w-4 shrink-0 text-admin-text-muted transition-transform duration-150 ease-out;
+  }
+  /* Lista anidada de un submenú: guía vertical alineada bajo el icono del padre. */
+  .mp-admin-nav-sub {
+    @apply mt-0.5 space-y-0.5 border-l border-admin-border pl-2;
+    margin-left: 1.15rem;
+  }
+
+  /* ---------- Pestañas de sección (hub) ----------
+     Barra bajo el topbar de los hubs (Contenido, Marketing…). La línea de base es una
+     sombra interior —no un borde con margen negativo— para que `overflow-x-auto` no
+     genere scroll vertical de 1px; el subrayado de la pestaña activa la tapa.
+     Prefijo `mp-admin-hub-`: `mp-admin-tab*` (más abajo) es de las pestañas del formulario
+     de producto — compartir el nombre hace que la regla que va después pise a la otra. */
+  .mp-admin-hub-tabs {
+    @apply mb-5 flex gap-1 overflow-x-auto;
+    box-shadow: inset 0 -1px 0 0 rgb(var(--admin-border));
+    scrollbar-width: none;
+  }
+  .mp-admin-hub-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .mp-admin-hub-tab {
+    @apply inline-flex shrink-0 items-center gap-2 whitespace-nowrap border-b-2 border-transparent
+           px-3 py-2.5 text-[13px] font-medium text-admin-text-secondary transition-colors
+           hover:text-admin-text
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-admin-primary;
+  }
+  .mp-admin-hub-tab-active {
+    @apply border-admin-primary text-admin-primary hover:text-admin-primary;
+  }
+  /* Pestaña sin pantalla todavía: atenuada y sin interacción. */
+  .mp-admin-hub-tab-soon {
+    @apply cursor-default opacity-60 hover:text-admin-text-secondary;
+  }
+
+  /* ---------- Topbar ----------
+     Capa por debajo del sidebar (z-30). Sombra suave hacia abajo sobre el
+     contenido; el sidebar la cubre por la izquierda. */
+  .mp-admin-topbar {
+    @apply sticky top-0 z-30 flex h-16 items-center gap-3
+           bg-admin-surface/95 px-4 backdrop-blur sm:px-6;
+    box-shadow:
+      0 1px 0 0 rgb(var(--admin-border)),
+      0 12px 24px -14px rgb(var(--admin-shadow) / 0.2);
+  }
+  .mp-admin-topbar-search {
+    @apply flex w-full max-w-md items-center gap-2 rounded-admin border border-admin-border
+           bg-admin-surface-alt px-3 py-2 text-[13px] text-admin-text-muted
+           transition-colors hover:border-admin-primary/40;
+  }
+  .mp-admin-kbd {
+    @apply ml-auto inline-flex items-center gap-0.5 rounded border border-admin-border
+           bg-admin-surface px-1.5 py-0.5 text-[10px] font-medium text-admin-text-muted;
+  }
+  .mp-admin-icon-btn {
+    @apply relative inline-flex h-9 w-9 items-center justify-center rounded-admin
+           text-admin-text-secondary transition-colors hover:bg-admin-surface-alt hover:text-admin-text
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-admin-primary;
+  }
+  .mp-admin-icon-btn-badge {
+    @apply absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full
+           bg-admin-danger px-1 text-[10px] font-semibold leading-none text-white;
+  }
+
+  /* ---------- Tablas ---------- */
+  .mp-admin-table-wrap {
+    @apply w-full overflow-x-auto;
+  }
+  .mp-admin-table {
+    @apply w-full min-w-[640px] border-collapse text-left text-[13px];
+  }
+  .mp-admin-table thead th {
+    @apply border-b border-admin-border bg-admin-surface-alt px-4 py-3
+           text-[11px] font-semibold uppercase tracking-wide text-admin-text-secondary;
+  }
+  .mp-admin-table tbody td {
+    @apply border-b border-admin-border px-4 py-3 align-middle text-admin-text;
+  }
+  .mp-admin-table tbody tr:hover {
+    @apply bg-admin-surface-alt/60;
+  }
+  .mp-admin-table-sort {
+    @apply inline-flex items-center gap-1 hover:text-admin-text;
+  }
+
+  /* ---------- Utilidades de página ---------- */
+  .mp-admin-page-title {
+    @apply text-[22px] font-semibold leading-tight text-admin-text;
+  }
+  .mp-admin-page-subtitle {
+    @apply mt-0.5 text-[13px] text-admin-text-secondary;
+  }
+  .mp-admin-crumb {
+    @apply text-admin-text-muted hover:text-admin-text-secondary;
+  }
+  .mp-admin-kpi-value {
+    @apply text-[28px] font-semibold leading-none tracking-tight text-admin-text;
+  }
+  .mp-admin-section-divider {
+    @apply border-t border-admin-border;
+  }
+
+  /* ---------- Overlay (modales / drawers) ---------- */
+  .mp-admin-overlay {
+    @apply fixed inset-0 z-50 overflow-y-auto bg-admin-text/40 backdrop-blur-[1px];
+  }
+  /* Centra la tarjeta y hace que el scroll ocurra sobre el fondo (overlay),
+     no dentro de la tarjeta: si el formulario no cabe, se desplaza toda la
+     vista y no un recuadro con scroll propio dentro del modal. */
+  .mp-admin-modal-wrapper {
+    @apply flex min-h-full items-center justify-center p-4;
+  }
+  .mp-admin-modal {
+    @apply w-full max-w-lg rounded-admin-xl border border-admin-border bg-admin-surface shadow-xl;
+  }
+  /* Después de `.mp-admin-modal`: a igual especificidad gana el último. */
+  .mp-admin-modal-lg { @apply max-w-2xl; }
+  /* Encabezado de un grupo de campos dentro de un formulario largo (ej. sucursales). */
+  .mp-admin-form-grupo {
+    @apply border-b border-admin-border pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-admin-text-muted;
+  }
+  .mp-admin-modal-header {
+    @apply flex items-center justify-between gap-3 border-b border-admin-border px-5 py-4;
+  }
+  .mp-admin-modal-body { @apply px-5 py-4; }
+  .mp-admin-modal-footer {
+    @apply flex items-center justify-end gap-2 border-t border-admin-border px-5 py-4;
+  }
+
+  /* ---------- Overlay de guardado (ProductoEditor y formularios largos similares) ----------
+     A diferencia de `.mp-admin-overlay` (modal), éste no se puede descartar: cubre toda
+     la pantalla mientras `form.processing` es true para que un doble clic, un Ctrl+S
+     repetido o un tab de más no dupliquen el envío. z-55: por debajo del toast de
+     AdminFlash (z-60, debe seguir viéndose si algo falla) y por encima de todo lo demás. */
+  .mp-admin-processing-overlay {
+    @apply fixed inset-0 z-[55] flex items-center justify-center bg-admin-text/35 backdrop-blur-sm;
+  }
+  .mp-admin-processing-panel {
+    @apply flex w-[15.5rem] flex-col items-center gap-3 rounded-admin-xl border border-admin-border
+      bg-admin-surface px-6 py-7 text-center shadow-2xl;
+  }
+  .mp-admin-processing-spinner {
+    @apply h-9 w-9 text-admin-primary;
+  }
+  .mp-admin-processing-spinner-track {
+    stroke: rgb(var(--admin-border));
+  }
+  .mp-admin-processing-spinner-arc {
+    stroke: currentColor;
+    stroke-linecap: round;
+  }
+  .mp-admin-processing-title {
+    @apply text-[13px] font-semibold text-admin-text;
+  }
+  .mp-admin-processing-subtitle {
+    @apply text-xs leading-relaxed text-admin-text-secondary;
+  }
+  .mp-admin-processing-progress {
+    @apply h-1.5 w-full overflow-hidden rounded-full bg-admin-surface-alt;
+  }
+  .mp-admin-processing-progress-bar {
+    @apply h-full rounded-full bg-admin-primary transition-[width] duration-200 ease-out;
+  }
+
+  /* ---------- Mapa de ubicación (Leaflet, ver MapaUbicacion.vue) ----------
+     Leaflet trae su propio CSS (se carga con el mapa); aquí sólo se le da la piel del admin. */
+  .mp-admin-mapa {
+    @apply relative isolate h-64 w-full overflow-hidden rounded-admin border border-admin-border bg-admin-surface-alt sm:h-72;
+  }
+  /* Con dos clases de especificidad: gana al `cursor: grab` de Leaflet salvo mientras se arrastra el mapa. */
+  .mp-admin-mapa.leaflet-container { cursor: crosshair; font-family: inherit; }
+  /* Mapa de sólo lectura (MapaAreaMarcacion.vue): se arrastra para mirar, no se marca nada. */
+  .mp-admin-mapa-lectura.leaflet-container { cursor: grab; }
+  .mp-admin-mapa:focus-visible { @apply outline-none ring-2 ring-admin-primary; }
+  /* Falta la ubicación (o es inválida): el mapa se marca como cualquier campo con error. */
+  .mp-admin-mapa-invalido { @apply border-admin-danger ring-1 ring-admin-danger; }
+  .mp-admin-mapa .leaflet-bar { @apply overflow-hidden rounded-admin border border-admin-border shadow-md; }
+  .mp-admin-mapa .leaflet-bar a {
+    @apply border-b-admin-border bg-admin-surface text-admin-text hover:bg-admin-surface-alt;
+  }
+  .mp-admin-mapa .leaflet-bar a.leaflet-disabled { @apply text-admin-text-muted; }
+  .mp-admin-mapa .leaflet-control-attribution { @apply bg-admin-surface/85 text-[10px] text-admin-text-secondary; }
+  .mp-admin-mapa .leaflet-control-attribution a { @apply text-admin-primary; }
+  /* Tema oscuro: el mapa base es claro; se atenúa para que no encandile junto al resto del modal. */
+  :root[data-admin-theme="dark"] .mp-admin-mapa .leaflet-tile-pane {
+    filter: brightness(0.78) contrast(1.05) saturate(0.85);
+  }
+  /* Pin: SVG en línea con el color primario; se alza un poco mientras se arrastra. */
+  .mp-admin-mapa-pin-caja { @apply border-0 bg-transparent; }
+  .mp-admin-mapa-pin {
+    @apply block text-admin-primary transition-transform duration-150 ease-out motion-reduce:transition-none;
+    transform-origin: 50% 100%;
+    filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35));
+  }
+  .mp-admin-mapa-pin-alzado { transform: translateY(-6px) scale(1.06); }
+  /* Resultados de la búsqueda de direcciones. */
+  .mp-admin-mapa-resultados {
+    @apply max-h-44 divide-y divide-admin-border overflow-y-auto rounded-admin border border-admin-border bg-admin-surface;
+  }
+  .mp-admin-mapa-resultado {
+    @apply flex w-full items-start gap-2 px-3 py-2 text-left text-[13px] text-admin-text
+           hover:bg-admin-surface-alt focus-visible:bg-admin-surface-alt focus-visible:outline-none;
+  }
+
+  /* ---------- Confirmación (SweetAlert2 revestido como el admin) ----------
+     Ver `resources/js/Utils/confirmarAccion.js`. Todo con !important: el CSS
+     de SweetAlert2 se carga en tiempo de ejecución (dynamic import) y puede
+     inyectarse después de este archivo en el <head>, así que a igual
+     especificidad ganaría por orden — estas reglas no pueden depender de eso. */
+  .mp-admin-swal-container { @apply !font-admin; }
+  .mp-admin-swal-popup {
+    @apply !w-[calc(100%-2rem)] !max-w-sm !rounded-admin-xl !border !border-admin-border
+           !bg-admin-surface !p-6 !text-left !shadow-xl;
+  }
+  .mp-admin-swal-title { @apply !m-0 !p-0 !text-sm !font-semibold !text-admin-text; }
+  .mp-admin-swal-content { @apply !mt-2 !p-0 !text-[13px] !leading-relaxed !text-admin-text-secondary; }
+  .mp-admin-swal-icon { @apply !mx-auto !mb-3 !mt-0; }
+  .mp-admin-swal-actions { @apply !mt-5 !w-full !justify-end !gap-2; }
+  .mp-admin-swal-close {
+    @apply !text-admin-text-muted hover:!text-admin-text;
+  }
+
+  /* ---------- Selector de imagen (AdminImageUploader) ---------- */
+  .mp-admin-uploader {
+    @apply relative flex aspect-[16/9] w-full max-w-md items-center justify-center overflow-hidden
+           rounded-admin-lg border border-dashed border-admin-border bg-admin-surface-alt
+           text-admin-text-muted transition-colors
+           hover:border-admin-primary/50 hover:text-admin-text-secondary
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-admin-primary;
+  }
+  /* Para imágenes verticales (banner de móvil): caja 9:16 en vez de 16:9. */
+  .mp-admin-uploader-portrait {
+    @apply aspect-[9/16] max-w-[220px];
+  }
+  .mp-admin-uploader-drag {
+    @apply border-admin-primary bg-admin-primary-soft;
+  }
+  .mp-admin-uploader-error {
+    @apply border-admin-danger;
+  }
+  .mp-admin-uploader-preview {
+    @apply h-full w-full object-cover;
+  }
+  .mp-admin-uploader-empty {
+    @apply flex flex-col items-center gap-1 px-4 text-center;
+  }
+  .mp-admin-uploader-remove {
+    @apply absolute right-2 top-2 inline-flex h-7 w-7 items-center justify-center rounded-admin-sm
+           bg-admin-surface/90 text-admin-text-secondary shadow-sm transition-colors
+           hover:bg-admin-surface hover:text-admin-danger;
+  }
+
+  /* ---------- Banners: fila de la lista agrupada ---------- */
+  .mp-admin-banner-row {
+    @apply flex items-center gap-4 border-b border-admin-border px-5 py-3 last:border-b-0;
+  }
+  .mp-admin-banner-thumb {
+    @apply h-12 w-20 shrink-0 rounded-admin-sm border border-admin-border object-cover;
+  }
+
+  /* ---------- Categorías: árbol sangrado dentro de la tabla ---------- */
+  .mp-admin-cat-nombre {
+    @apply flex min-w-0 items-center gap-1.5;
+  }
+  /* Un tramo por nivel de profundidad: crea la sangría y la guía vertical. */
+  .mp-admin-cat-guia {
+    @apply inline-block h-9 w-5 shrink-0 border-l border-admin-border;
+  }
+  .mp-admin-cat-toggle {
+    @apply inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-admin-sm
+           text-admin-text-muted transition-colors hover:bg-admin-surface-alt hover:text-admin-text;
+  }
+  .mp-admin-cat-toggle-hueco {
+    @apply inline-block h-6 w-6 shrink-0;
+  }
+  .mp-admin-cat-marca {
+    @apply shrink-0 select-none text-admin-text-muted;
+  }
+  .mp-admin-cat-miniatura {
+    @apply h-7 w-7 shrink-0 rounded-admin-sm border border-admin-border object-cover;
+  }
+  /* Secciones donde aplica una categoría principal («Dama · Varón»). */
+  .mp-admin-cat-secciones {
+    @apply ml-2 shrink-0 text-[11px] text-admin-text-muted;
+  }
+  .mp-admin-cat-conteo {
+    @apply ml-1 inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-admin-sm
+           bg-admin-surface-alt px-1.5 text-[11px] font-medium text-admin-text-secondary;
+  }
+
+  /* ================================================================
+     Módulo de productos: editor de texto, pestañas del formulario,
+     galería, matriz de variantes y vista previa.
+     ================================================================ */
+
+  /* ---------- Editor de texto enriquecido (AdminRichText) ---------- */
+  .mp-admin-editor {
+    @apply overflow-hidden rounded-admin border border-admin-border bg-admin-surface
+           transition-colors focus-within:border-admin-primary;
+  }
+  .mp-admin-editor-error {
+    @apply border-admin-danger;
+  }
+  .mp-admin-editor-toolbar {
+    @apply flex flex-wrap items-center gap-0.5 border-b border-admin-border bg-admin-surface-alt px-2 py-1.5;
+  }
+  .mp-admin-editor-btn {
+    @apply inline-flex h-7 w-7 items-center justify-center rounded-admin-sm text-admin-text-secondary
+           transition-colors hover:bg-admin-surface hover:text-admin-text
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-admin-primary;
+  }
+  .mp-admin-editor-sep {
+    @apply mx-1 h-4 w-px bg-admin-border;
+  }
+  .mp-admin-editor-body {
+    @apply max-h-[26rem] min-h-[10rem] overflow-y-auto px-3 py-2.5 text-[13px] leading-relaxed
+           text-admin-text focus:outline-none;
+  }
+  /* El contenido del editor no hereda ninguna tipografía de prosa: se le da la
+     jerarquía mínima a mano para que se vea parecido a como se verá publicado. */
+  .mp-admin-editor-body h3 { @apply mb-1 mt-3 text-sm font-semibold text-admin-text; }
+  .mp-admin-editor-body p { @apply mb-2; }
+  .mp-admin-editor-body ul { @apply mb-2 list-disc pl-5; }
+  .mp-admin-editor-body ol { @apply mb-2 list-decimal pl-5; }
+  .mp-admin-editor-body a { @apply text-admin-primary underline; }
+  .mp-admin-editor-placeholder {
+    @apply pointer-events-none absolute left-3 top-2.5 text-[13px] text-admin-text-muted;
+  }
+
+  /* ---------- Pestañas del formulario de producto ---------- */
+  .mp-admin-tabs {
+    @apply flex gap-1 overflow-x-auto border-b border-admin-border px-2;
+  }
+  .mp-admin-tab {
+    @apply relative inline-flex shrink-0 items-center gap-2 whitespace-nowrap border-b-2 border-transparent
+           px-3 py-3 text-[13px] font-medium text-admin-text-secondary transition-colors hover:text-admin-text
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-admin-primary;
+  }
+  .mp-admin-tab-activa {
+    @apply border-admin-primary text-admin-primary;
+  }
+  /* Punto rojo: esta pestaña esconde un campo con error. El operador no puede
+     verlas todas a la vez, así que la pestaña avisa por él. */
+  .mp-admin-tab-error::after {
+    content: '';
+    @apply absolute right-1 top-2.5 h-1.5 w-1.5 rounded-full bg-admin-danger;
+  }
+  .mp-admin-tab-conteo {
+    @apply inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-admin-surface-alt px-1
+           text-[10px] font-semibold text-admin-text-secondary;
+  }
+
+  /* ---------- Barra de guardado pegajosa + estado del borrador ---------- */
+  .mp-admin-savebar {
+    @apply sticky bottom-0 z-20 -mx-5 mt-2 flex flex-col gap-3 border-t border-admin-border
+           bg-admin-surface/95 px-5 py-3 backdrop-blur sm:flex-row sm:items-center sm:justify-between;
+  }
+  .mp-admin-borrador {
+    @apply inline-flex items-center gap-1.5 text-xs text-admin-text-muted;
+  }
+  .mp-admin-borrador-error {
+    @apply text-admin-warning;
+  }
+
+  /* ---------- Selector de tipo de producto (tarjetas de radio) ---------- */
+  .mp-admin-tipo-grid {
+    @apply grid gap-3 sm:grid-cols-3;
+  }
+  .mp-admin-tipo-card {
+    @apply flex cursor-pointer flex-col gap-1 rounded-admin border border-admin-border bg-admin-surface p-3
+           text-left transition-colors hover:border-admin-primary/50
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-admin-primary;
+  }
+  .mp-admin-tipo-card-activa {
+    @apply border-admin-primary bg-admin-primary-soft;
+  }
+  /* Producto ya publicado: el tipo se ve pero no se toca — sin hover, sin
+     puntero de mano, la tarjeta activa conserva su acento para que siga
+     siendo legible cuál es el tipo actual. */
+  .mp-admin-tipo-card-bloqueada {
+    @apply cursor-not-allowed opacity-60 hover:border-admin-border;
+  }
+  .mp-admin-tipo-card-bloqueada.mp-admin-tipo-card-activa {
+    @apply opacity-100;
+  }
+  .mp-admin-tipo-card-titulo {
+    @apply flex items-center gap-2 text-[13px] font-semibold text-admin-text;
+  }
+  .mp-admin-tipo-card-desc {
+    @apply text-xs leading-snug text-admin-text-secondary;
+  }
+
+  /* ---------- Galería ---------- */
+  .mp-admin-galeria {
+    @apply grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4;
+  }
+  /* Lleva además la clase `group` en el HTML (Tailwind no admite `@apply group`):
+     es lo que hace aparecer los botones al pasar el ratón o enfocar. */
+  .mp-admin-galeria-item {
+    @apply relative overflow-hidden rounded-admin border border-admin-border bg-admin-surface-alt;
+  }
+  .mp-admin-galeria-img {
+    @apply aspect-[3/4] w-full object-cover;
+  }
+  .mp-admin-galeria-acciones {
+    @apply absolute inset-x-0 top-0 flex items-center justify-between gap-1 bg-gradient-to-b from-black/55
+           to-transparent p-1.5 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100;
+  }
+  .mp-admin-galeria-btn {
+    @apply inline-flex h-7 w-7 items-center justify-center rounded-admin-sm bg-black/45 text-white
+           transition-colors hover:bg-black/70
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white;
+  }
+  .mp-admin-galeria-portada {
+    @apply absolute bottom-1.5 left-1.5 inline-flex items-center gap-1 rounded-admin-sm bg-admin-primary
+           px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-admin-primary-foreground;
+  }
+  .mp-admin-galeria-alt {
+    @apply w-full border-0 border-t border-admin-border bg-admin-surface px-2 py-1.5 text-[11px]
+           text-admin-text placeholder:text-admin-text-muted
+           focus:outline-none focus:ring-1 focus:ring-inset focus:ring-admin-primary;
+  }
+  .mp-admin-galeria-add {
+    @apply flex aspect-[3/4] cursor-pointer flex-col items-center justify-center gap-2 rounded-admin
+           border border-dashed border-admin-border bg-admin-surface-alt text-admin-text-muted
+           transition-colors hover:border-admin-primary hover:text-admin-primary
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-admin-primary;
+  }
+
+  /* ---------- Listado: celda de producto ---------- */
+  .mp-admin-prod-thumb {
+    @apply h-10 w-10 shrink-0 rounded-admin-sm border border-admin-border bg-admin-surface-alt object-cover;
+  }
+  .mp-admin-prod-thumb-vacia {
+    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-admin-sm border border-dashed
+           border-admin-border bg-admin-surface-alt text-admin-text-muted;
+  }
+
+  /* ================================================================
+     Atributos: acordeón de ejes de variación con sus valores en línea.
+     ================================================================ */
+
+  /* ---------- Tarjeta de un eje (Color, Talla…) ---------- */
+  .mp-admin-atributo {
+    @apply overflow-hidden rounded-admin border border-admin-border bg-admin-surface;
+  }
+  .mp-admin-atributo-inactivo {
+    @apply bg-admin-surface-alt;
+  }
+  .mp-admin-atributo-cabecera {
+    @apply flex flex-wrap items-center gap-3 px-4 py-3;
+  }
+  .mp-admin-atributo-toggle {
+    @apply inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-admin-sm text-admin-text-muted
+           transition-transform hover:bg-admin-surface-alt hover:text-admin-text
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-admin-primary;
+  }
+  .mp-admin-atributo-toggle-abierto {
+    @apply rotate-180;
+  }
+  .mp-admin-atributo-nombre {
+    @apply text-[13px] font-semibold text-admin-text;
+  }
+  .mp-admin-atributo-meta {
+    @apply text-xs text-admin-text-muted;
+  }
+  .mp-admin-atributo-reordenar {
+    @apply flex shrink-0 flex-col;
+  }
+  .mp-admin-atributo-reordenar button {
+    @apply inline-flex h-4 w-6 items-center justify-center text-admin-text-muted transition-colors
+           hover:text-admin-text disabled:pointer-events-none disabled:opacity-30
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-admin-primary;
+  }
+  .mp-admin-atributo-cuerpo {
+    @apply space-y-3 border-t border-admin-border bg-admin-surface-alt/60 px-4 py-4;
+  }
+
+  /* ---------- Chip de valor (Rojo, M…) ---------- */
+  .mp-admin-valores {
+    @apply flex flex-wrap items-center gap-2;
+  }
+  .mp-admin-valor-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-admin-border bg-admin-surface
+           py-1 pl-3 pr-1.5 text-[13px] text-admin-text transition-colors;
+  }
+  .mp-admin-valor-chip-inactivo {
+    @apply border-dashed text-admin-text-muted;
+  }
+  .mp-admin-valor-chip-swatch {
+    @apply h-3.5 w-3.5 shrink-0 rounded-full border border-admin-border;
+  }
+  .mp-admin-valor-chip-acciones {
+    @apply ml-0.5 flex items-center;
+  }
+  .mp-admin-valor-chip-btn {
+    @apply inline-flex h-6 w-6 items-center justify-center rounded-full text-admin-text-muted
+           transition-colors hover:bg-admin-surface-alt hover:text-admin-text
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-admin-primary;
+  }
+  .mp-admin-valor-chip-btn-peligro:hover {
+    @apply bg-admin-danger-soft text-admin-danger;
+  }
+
+  /* ---------- Formulario en línea (agregar / editar un valor) ---------- */
+  .mp-admin-valor-form {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-admin-primary/50 bg-admin-surface
+           py-1 pl-1 pr-1.5;
+  }
+  .mp-admin-valor-form-input {
+    @apply h-6 w-28 rounded-full border-0 bg-transparent px-2 text-[13px] text-admin-text
+           placeholder:text-admin-text-muted focus:outline-none;
+  }
+  /* Código interno del valor: más discreto que el nombre. */
+  .mp-admin-valor-form-codigo {
+    @apply h-6 w-16 shrink-0 rounded-full border-0 bg-admin-surface-alt px-2 text-xs uppercase
+           text-admin-text-secondary placeholder:normal-case placeholder:text-admin-text-muted
+           focus:outline-none;
+  }
+  .mp-admin-valor-form-color {
+    @apply h-5 w-5 shrink-0 cursor-pointer rounded-full border border-admin-border bg-transparent p-0
+           [&::-webkit-color-swatch]:rounded-full [&::-webkit-color-swatch]:border-0
+           [&::-webkit-color-swatch-wrapper]:rounded-full [&::-webkit-color-swatch-wrapper]:p-0;
+  }
+  .mp-admin-valor-agregar {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-dashed border-admin-border
+           py-1 pl-2.5 pr-3 text-[13px] font-medium text-admin-text-muted transition-colors
+           hover:border-admin-primary hover:text-admin-primary
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-admin-primary;
+  }
+
+  /* Menú desplegable de acciones (ej. «Repetir miniatura» en una variante). */
+  .mp-admin-menu {
+    @apply absolute right-0 top-full z-20 mt-1 w-64 rounded-admin-lg border border-admin-border
+           bg-admin-surface p-1 shadow-lg;
+  }
+  .mp-admin-menu-titulo {
+    @apply px-2.5 pb-1 pt-1.5 text-xs font-medium text-admin-text-secondary;
+  }
+  .mp-admin-menu-item {
+    @apply flex w-full items-center justify-between gap-3 rounded-admin px-2.5 py-2 text-left text-[13px]
+           text-admin-text transition-colors hover:bg-admin-surface-alt
+           focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-admin-primary;
+  }
+
+  /* Cabecera de un campo con acción a la derecha (ej. «Nueva» junto a Marca). */
+  .mp-admin-field-cabecera {
+    @apply flex items-baseline justify-between gap-2;
+  }
+  .mp-admin-field-cabecera > .label-admin { @apply mb-0; }
+  .mp-admin-field-accion {
+    @apply inline-flex items-center gap-1 rounded-admin text-xs font-medium text-admin-primary
+           hover:underline
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-admin-primary;
+  }
+
+  /* ---------- Selector con buscador para listas en árbol (AdminSelectArbol) ---------- */
+  .mp-admin-select {
+    @apply relative;
+  }
+
+  /* Misma piel que `.input-admin`, sobre un <button> (que no hereda @tailwindcss/forms). */
+  .mp-admin-select-boton {
+    @apply flex w-full items-center justify-between gap-2 rounded-admin border border-admin-border
+           bg-admin-surface px-3 py-2 text-left text-[13px]
+           focus-visible:border-admin-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-admin-primary
+           aria-expanded:border-admin-primary aria-expanded:ring-1 aria-expanded:ring-admin-primary;
+  }
+
+  /* `min-w` para que en una columna estrecha (grilla de 3) el árbol no se apriete. */
+  .mp-admin-select-panel {
+    @apply absolute left-0 top-full z-30 mt-1 w-full min-w-[18rem] origin-top rounded-admin-lg border
+           border-admin-border bg-admin-surface shadow-lg;
+  }
+
+  .mp-admin-select-buscar {
+    @apply relative border-b border-admin-border p-2;
+  }
+  .mp-admin-select-buscar-icono {
+    @apply pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-admin-text-muted;
+  }
+  .mp-admin-select-buscar-campo {
+    @apply pl-8;
+  }
+
+  .mp-admin-select-lista {
+    @apply max-h-64 overflow-y-auto p-1;
+  }
+
+  .mp-admin-select-opcion {
+    @apply flex cursor-pointer items-center gap-1.5 rounded-admin py-1.5 pl-2.5 pr-2.5 text-[13px] text-admin-text;
+  }
+  .mp-admin-select-opcion-activa {
+    @apply bg-admin-surface-alt;
+  }
+  .mp-admin-select-opcion-seleccionada {
+    @apply font-medium text-admin-primary;
+  }
+  /* Ancestro que no coincide con la búsqueda: sólo da contexto al resultado. */
+  .mp-admin-select-opcion-contexto {
+    @apply text-admin-text-muted;
+  }
+  .mp-admin-select-opcion-vacia {
+    @apply text-admin-text-secondary;
+  }
+
+  /* Categorías de primer nivel: en negrita, para que cada rama se distinga de un vistazo. */
+  .mp-admin-select-opcion-raiz {
+    @apply font-semibold;
+  }
+
+  /* Guías del árbol: una caja por nivel con su línea vertical. Las filas van pegadas
+     (sin hueco) y la guía se estira con margen negativo hasta el borde de la fila, así
+     las líneas de filas contiguas se unen en una sola. La última guía lleva además un
+     conector horizontal hacia la etiqueta. Son elementos (no una clase por nivel) porque
+     Tailwind descarta del CSS las clases que no aparecen escritas literalmente. */
+  .mp-admin-select-guia {
+    @apply relative -my-1.5 w-3.5 shrink-0 self-stretch border-l border-admin-text-muted/40;
+  }
+  .mp-admin-select-guia-final::after {
+    content: '';
+    @apply absolute left-0 top-1/2 w-2 border-t border-admin-text-muted/40;
+  }
+  .mp-admin-select-resalte {
+    @apply rounded-admin-sm bg-admin-primary-soft font-semibold text-admin-primary;
+  }
+  .mp-admin-select-pie {
+    @apply border-t border-admin-border px-3 py-2 text-xs text-admin-text-muted;
+  }
+
+  /* Un desplegable se abre a menudo: entrada corta y sin rebote; salida más rápida. */
+  .mp-admin-select-enter-active {
+    transition: opacity 140ms ease-out, transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .mp-admin-select-leave-active {
+    transition: opacity 90ms ease-out;
+  }
+  .mp-admin-select-enter-from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  .mp-admin-select-leave-to {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mp-admin-sidebar { @apply transition-none; }
+    .mp-admin-atributo-toggle { @apply transition-none; }
+    .mp-admin-select-enter-active,
+    .mp-admin-select-leave-active { transition-duration: 0ms; }
+    .mp-admin-select-enter-from { transform: none; }
+    /* El giro en sí es la señal de "sigue en curso", no decoración: se conserva
+       pero más lento, en vez de quitarlo (perdería el único indicador de estado). */
+    .mp-admin-processing-spinner-svg { animation-duration: 2.4s; }
+    .mp-admin-processing-progress-bar { transition-duration: 0ms; }
+  }
+
+  /* ---------- Selector de rango de fechas (DateRangeFilter.vue) ----------
+     El panel desplegable (lista de atajos / calendario) es propio del admin —
+     `.mp-admin-date-menu` reusa la piel de `.mp-admin-menu`. El calendario de
+     `@vuepic/vue-datepicker` sólo se monta DENTRO de ese panel (modo `inline`, sin su propio
+     input ni menú flotante), así que se le quita su marco (`.dp--menu` trae borde+sombra
+     propios por defecto) para que no se vea una caja dentro de otra caja.
+
+     Las variables `--dp-*` van AQUÍ, en `.dp--menu` (el propio nodo del calendario) y NO en
+     `:root`: la librería siempre le agrega también la clase `.dp--theme-light` (nunca detecta
+     nuestro modo oscuro — es un atributo propio del admin, no `prefers-color-scheme`) y esa
+     clase fija sus propios valores por defecto en el MISMO elemento. Una variable heredada
+     desde `:root`, aunque sea `!important`, pierde contra un valor declarado directamente sobre
+     el elemento (la herencia sólo aplica si nada más lo fija ahí) — por eso el texto quedaba
+     gris oscuro sobre fondo oscuro. Declarándolas en `.dp--menu` compiten en el mismo nivel que
+     `.dp--theme-light`, y `!important` las hace ganar. Cada variable apunta a un token
+     `--admin-*` ya existente (`var()` es una indirección, no una copia), así que sigue el tema
+     claro/oscuro solo. `!important` además protege contra el orden de carga: la hoja de la
+     librería (`@vuepic/vue-datepicker/dist/main.css`) se importa perezosa vía JS y puede llegar
+     después de ésta. */
+  .dp--menu {
+    @apply border-0 bg-transparent shadow-none !important;
+
+    --dp-font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    --dp-border-radius: 8px !important;
+    --dp-font-size: 13px !important;
+
+    --dp-background-color: rgb(var(--admin-surface)) !important;
+    --dp-text-color: rgb(var(--admin-text)) !important;
+    --dp-secondary-color: rgb(var(--admin-text-muted)) !important;
+    --dp-icon-color: rgb(var(--admin-text-secondary)) !important;
+
+    --dp-border-color: rgb(var(--admin-border)) !important;
+    --dp-border-color-hover: rgb(var(--admin-primary) / 0.5) !important;
+    --dp-border-color-focus: rgb(var(--admin-primary)) !important;
+    --dp-menu-border-color: rgb(var(--admin-border)) !important;
+
+    --dp-hover-color: rgb(var(--admin-surface-alt)) !important;
+    --dp-hover-text-color: rgb(var(--admin-text)) !important;
+    --dp-hover-icon-color: rgb(var(--admin-text)) !important;
+
+    --dp-primary-color: rgb(var(--admin-primary)) !important;
+    --dp-primary-text-color: rgb(var(--admin-primary-foreground)) !important;
+    --dp-primary-disabled-color: rgb(var(--admin-primary) / 0.4) !important;
+
+    --dp-range-between-dates-background-color: rgb(var(--admin-primary-soft)) !important;
+    --dp-range-between-dates-text-color: rgb(var(--admin-primary)) !important;
+    --dp-range-between-border-color: rgb(var(--admin-primary) / 0.4) !important;
+
+    --dp-highlight-color: rgb(var(--admin-primary-soft)) !important;
+    --dp-disabled-color: rgb(var(--admin-surface-alt)) !important;
+    --dp-disabled-color-text: rgb(var(--admin-text-muted)) !important;
+
+    --dp-success-color: rgb(var(--admin-success)) !important;
+    --dp-success-color-disabled: rgb(var(--admin-success) / 0.4) !important;
+    --dp-danger-color: rgb(var(--admin-danger)) !important;
+
+    --dp-scroll-bar-background: rgb(var(--admin-surface-alt)) !important;
+    --dp-scroll-bar-color: rgb(var(--admin-border)) !important;
+    --dp-tooltip-color: rgb(var(--admin-surface-alt)) !important;
+  }
+  .mp-admin-date-menu {
+    @apply absolute left-0 top-full z-30 mt-1 rounded-admin-lg border border-admin-border bg-admin-surface p-1 shadow-lg;
+  }
+  .mp-admin-date-opcion-activa {
+    @apply bg-admin-primary-soft text-admin-primary-dark;
+  }
+}
+
+/* --- Roles y permisos: matriz de permisos por módulo --------------------------------------------- */
+@layer components {
+  .mp-admin-rol-modulo {
+    @apply grid grid-cols-1 items-center gap-2 px-5 py-3 md:grid-cols-[14rem_minmax(0,1fr)];
+  }
+  .mp-admin-rol-permiso {
+    @apply flex cursor-pointer items-center gap-1.5 text-[13px] text-admin-text;
+  }
+  /* Permiso de acción concreta (anular, pagar, cambiar precio…): se distingue de ver/gestionar. */
+  .mp-admin-rol-permiso-especial {
+    @apply text-admin-text-secondary;
+  }
+}
+
+/* --- Selectores de opción -------------------------------------------------------------------- */
+@layer components {
+  /* ---------- Control segmentado (AdminSegmentado.vue): elegir una de pocas opciones en línea ---------- */
+  .mp-admin-segmentado {
+    @apply inline-flex shrink-0 items-center gap-0.5 rounded-admin border border-admin-border bg-admin-surface-alt p-0.5;
+  }
+  .mp-admin-segmentado-opcion {
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-admin-sm px-2.5 py-1 text-[12px] font-medium text-admin-text-secondary transition-colors duration-150 hover:text-admin-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-admin-primary/40;
+  }
+  .mp-admin-segmentado-opcion-activa {
+    @apply bg-admin-surface text-admin-text shadow-sm hover:text-admin-text;
+  }
+
+  /* ---------- Tarjetas de opción (AdminOpcionesTarjeta.vue): una elección con dibujo y explicación ---------- */
+  .mp-admin-opcion-tarjeta {
+    @apply relative flex cursor-pointer flex-col gap-3 rounded-admin-lg border border-admin-border bg-admin-surface p-3 text-left transition-[border-color,box-shadow,background-color] duration-150 hover:border-admin-text-muted has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-admin-primary/40;
+  }
+  .mp-admin-opcion-tarjeta-activa {
+    @apply border-admin-primary bg-admin-primary-soft/40 ring-1 ring-admin-primary hover:border-admin-primary;
+  }
+  .mp-admin-opcion-tarjeta-marca {
+    @apply absolute right-3 top-3 flex h-5 w-5 items-center justify-center rounded-full border border-admin-border bg-admin-surface text-admin-primary-foreground transition-colors duration-150;
+  }
+  .mp-admin-opcion-tarjeta-activa .mp-admin-opcion-tarjeta-marca {
+    @apply border-admin-primary bg-admin-primary;
+  }
+
+}

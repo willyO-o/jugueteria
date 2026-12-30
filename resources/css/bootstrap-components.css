@@ -1,0 +1,92 @@
+/**
+ * bootstrap-components.css
+ *
+ * Componentes de uso frecuente (botón, badge, alert, card) con nomenclatura
+ * familiar de Bootstrap, implementados 100% con @apply de Tailwind sobre los
+ * tokens de color de theme-variables.css.
+ *
+ * Import DESPUÉS de @tailwind base/components/utilities en resources/css/app.css.
+ * Ver .claude/skills/bootstrap-tailwind-bridge/references/components.md para reglas de uso.
+ */
+
+@layer components {
+
+  /* ==================== BOTONES ==================== */
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2
+           px-6 py-3 text-[11px] font-medium uppercase tracking-[0.08em]
+           border border-transparent rounded-control
+           transition-colors duration-200 ease-out
+           disabled:opacity-50 disabled:pointer-events-none
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark;
+  }
+
+  .btn-sm { @apply px-4 py-2 text-[10px]; }
+  .btn-lg { @apply px-8 py-4 text-xs; }
+
+  .btn-primary   { @apply bg-primary text-primary-foreground hover:bg-dark; }
+  .btn-secondary { @apply bg-secondary text-secondary-foreground hover:opacity-90; }
+  .btn-success   { @apply bg-success text-success-foreground hover:opacity-90; }
+  .btn-danger    { @apply bg-danger text-danger-foreground hover:opacity-90; }
+  .btn-warning   { @apply bg-warning text-warning-foreground hover:opacity-90; }
+  .btn-info      { @apply bg-info text-info-foreground hover:opacity-90; }
+  .btn-light     { @apply bg-light text-light-foreground border-border hover:bg-white; }
+  .btn-dark      { @apply bg-dark text-dark-foreground hover:bg-black; }
+
+  .btn-outline-primary   { @apply border-primary text-primary bg-transparent hover:bg-primary hover:text-primary-foreground; }
+  .btn-outline-secondary { @apply border-secondary text-secondary bg-transparent hover:bg-secondary hover:text-secondary-foreground; }
+  .btn-outline-danger    { @apply border-danger text-danger bg-transparent hover:bg-danger hover:text-danger-foreground; }
+  .btn-outline-dark      { @apply border-dark text-dark bg-transparent hover:bg-dark hover:text-dark-foreground; }
+  .btn-outline-light     { @apply border-border text-dark bg-transparent hover:bg-light; }
+
+  /* ==================== BADGES ==================== */
+
+  .badge {
+    @apply inline-flex items-center justify-center
+           px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide rounded-sm;
+  }
+
+  .badge-primary   { @apply bg-primary text-primary-foreground; }
+  .badge-secondary { @apply bg-secondary text-secondary-foreground; }
+  .badge-success   { @apply bg-success text-success-foreground; }
+  .badge-danger    { @apply bg-danger text-danger-foreground; }
+  .badge-sale      { @apply bg-danger text-danger-foreground; } /* alias e-commerce de badge-danger */
+  .badge-warning   { @apply bg-warning text-warning-foreground; }
+  .badge-info      { @apply bg-info text-info-foreground; }
+  .badge-light     { @apply bg-light text-light-foreground border border-border; }
+  .badge-dark      { @apply bg-dark text-dark-foreground; }
+
+  /* ==================== ALERTS ==================== */
+
+  .alert {
+    @apply w-full border px-4 py-3 text-sm rounded-sm;
+  }
+
+  .alert-primary   { @apply bg-primary/10 text-primary border-primary/30; }
+  .alert-secondary { @apply bg-secondary/10 text-secondary border-secondary/30; }
+  .alert-success   { @apply bg-success/10 text-success border-success/30; }
+  .alert-danger    { @apply bg-danger/10 text-danger border-danger/30; }
+  .alert-warning   { @apply bg-warning/10 text-warning border-warning/30; }
+  .alert-info      { @apply bg-info/10 text-info border-info/30; }
+  .alert-light     { @apply bg-light text-dark border-border; }
+  .alert-dark      { @apply bg-dark/10 text-dark border-dark/30; }
+
+  /* ==================== CARDS ==================== */
+  /* Uso genérico (paneles admin, resumen de checkout).
+     NO usar para ProductCard. */
+
+  .card {
+    @apply bg-white border border-border;
+  }
+  .card-header {
+    @apply px-4 py-3 border-b border-border text-xs font-semibold uppercase tracking-wide;
+  }
+  .card-body {
+    @apply p-4;
+  }
+  .card-footer {
+    @apply px-4 py-3 border-t border-border;
+  }
+
+}

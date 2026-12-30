@@ -1,0 +1,63 @@
+/**
+ * storefront.css
+ *
+ * Clases de componente de la parte pública de Mariplace.
+ * Regla del proyecto: el CSS custom NO vive dentro de los .vue — va aquí, como
+ * `@layer components`, apilado sobre utilidades de Tailwind + los tokens del
+ * bridge (ver resources/css/theme-variables.css y bootstrap-components.css).
+ *
+ * Convención: toda clase custom del proyecto lleva prefijo `mp-` (Mariplace);
+ * las del panel, `mp-admin-` (ver admin.css).
+ */
+
+@layer components {
+
+  /* ---------- Contenedor y secciones ---------- */
+  .mp-container {
+    @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6;
+  }
+  .mp-section {
+    @apply mp-container py-12;
+  }
+  .mp-section-title {
+    @apply mb-6 text-[22px] font-semibold text-primary;
+  }
+  .mp-page-title {
+    @apply text-[26px] font-semibold text-primary sm:text-[32px];
+  }
+  .mp-page-lede {
+    @apply mt-3 max-w-xl text-sm leading-relaxed text-muted;
+  }
+
+  /* ---------- Cabecera y pie ---------- */
+  .mp-header {
+    @apply sticky top-0 z-40 border-b border-border bg-white;
+  }
+  .mp-navlink {
+    @apply rounded-control px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-light;
+  }
+  .mp-footer {
+    @apply border-t border-border py-6 text-sm text-muted;
+  }
+
+  /* ---------- Formularios ---------- */
+  .mp-label {
+    @apply mb-1 block text-xs font-medium text-secondary;
+  }
+  .mp-field {
+    @apply w-full rounded-control border border-border bg-white px-3 py-2.5 text-sm text-primary
+           placeholder:text-muted focus:border-primary focus:outline-none focus:ring-0;
+  }
+  .mp-field[readonly] {
+    @apply cursor-not-allowed bg-light text-secondary focus:border-border;
+  }
+
+  /* ---------- Acordeón (Accordion.vue) ---------- */
+  .mp-accordion-trigger {
+    @apply flex w-full items-center justify-between border-b border-border py-4 text-left
+           text-sm font-semibold text-primary;
+  }
+  .mp-accordion-panel {
+    @apply border-b border-border py-4 text-sm leading-relaxed text-muted;
+  }
+}

@@ -1,0 +1,74 @@
+/**
+ * theme-variables.css
+ * Fuente de verdad única de la paleta de marca (Mariplace).
+ *
+ * Formato: cada color va como triplete RGB separado por espacios ("R G B"),
+ * SIN "#" y SIN envolver en "rgb()". Esto permite que Tailwind construya
+ * `rgb(var(--color-x) / <alpha>)` y así soportar utilidades con opacidad
+ * (bg-primary/10, border-danger/30, etc.) sin declarar una escala completa.
+ *
+ * Para retemar todo el sitio: edita SOLO los valores de este archivo.
+ * No toques tailwind.config.js ni ningún componente Vue/Blade.
+ * Ver referencia completa en: references/color-tokens.md
+ */
+
+:root {
+  /* ---------- Marca principal ---------- */
+  --color-primary: 0 0 0;                 /* #000000 — negro editorial, CTA principal */
+  --color-primary-foreground: 255 255 255;
+
+  --color-secondary: 74 74 74;            /* #4A4A4A — gris carbón */
+  --color-secondary-foreground: 255 255 255;
+
+  /* ---------- Estados funcionales ---------- */
+  --color-success: 40 122 75;             /* #287A4B */
+  --color-success-foreground: 255 255 255;
+
+  --color-danger: 215 25 32;              /* #D71920 — alias semántico: "sale" */
+  --color-danger-foreground: 255 255 255;
+
+  --color-warning: 166 106 0;             /* #A66A00 */
+  --color-warning-foreground: 255 255 255;
+
+  --color-info: 62 111 168;               /* #3E6FA8 — azul editorial discreto */
+  --color-info-foreground: 255 255 255;
+
+  /* ---------- Neutros ---------- */
+  --color-light: 245 245 245;             /* #F5F5F5 */
+  --color-light-foreground: 17 17 17;
+
+  --color-dark: 17 17 17;                 /* #111111 */
+  --color-dark-foreground: 255 255 255;
+
+  --color-border: 214 214 214;            /* #D6D6D6 */
+  --color-muted: 119 119 119;             /* #777777 */
+
+  --color-body-bg: 255 255 255;           /* #FFFFFF */
+  --color-body-color: 17 17 17;           /* #111111 */
+
+  /* ---------- Acentos editoriales (uso escaso, campañas) ---------- */
+  --color-gold: 181 154 90;               /* #B59A5A */
+  --color-cream: 244 238 220;             /* #F4EEDC */
+
+  /* ---------- Niños (solo dentro de Pages/Storefront/Catalog/Kids) ---------- */
+  --color-kids-boy: 46 91 138;            /* #2E5B8A */
+  --color-kids-girl: 184 81 91;           /* #B8515B */
+  --color-kids-neutral: 201 162 39;       /* #C9A227 */
+
+  /* ---------- Forma ---------- */
+  --radius-base: 0px;      /* estructura (cards, tiles, badges): casi recto */
+  --radius-sm: 2px;
+  --radius-control: 8px;   /* controles (botones, inputs, chips): redondeado, estilo Studio F */
+  --radius-pill: 9999px;
+}
+
+/**
+ * Ejemplo de tema alternativo puntual (campaña), NO activo por defecto.
+ * Aplica con <html data-theme="navidad"> o en el contenedor de la sección.
+ * Ver references/color-tokens.md#retheming antes de crear un tema nuevo.
+ */
+/*
+[data-theme="navidad"] {
+  --color-primary: 120 20 30;
+}
+*/
